@@ -1,0 +1,2907 @@
+<!doctype html>
+<html lang="de">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f4ead9" />
+  <title>Open Agency Dashboard</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --papier: #f4ead9;
+      --tinte: #2a1f14;
+      --karte: #fffaf2;
+      --pill: #ead9bf;
+      --board: #f6ecdd;
+      --border: #eadfcd;
+      --border-strong: #d9c7ad;
+      --line: #f1e6d6;
+      --amber-bg: #ffe7cf;
+      --amber-soft: #fff0d9;
+      --amber-hover: #fff5e6;
+      --amber-ring: #f3c98b;
+      --amber-ink: #a54d0d;
+      --amber-dark: #7a4a0c;
+      --muted-1: #5b4630;
+      --muted-2: #7a6450;
+      --muted-3: #766452;
+      --muted-4: #7b6752;
+      --red-bg: #fdeae4;
+      --red-ink: #a5320d;
+      --red-dark: #7a2114;
+      --red-ring: #e9b4a6;
+      --font-sans: "Geist", "Inter", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --font-serif: ui-serif, Georgia, Cambria, "Times New Roman", Times, serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --shadow-card: 0 20px 40px -24px rgba(120, 70, 20, 0.5);
+      --shadow-sheet: 0 20px 40px -20px rgba(120, 70, 20, 0.35);
+      --shadow-fab: 0 16px 30px -10px rgba(42, 31, 20, 0.6);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      min-height: 100%;
+    }
+
+    body {
+      margin: 0;
+      background: var(--papier);
+      color: var(--tinte);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      background: transparent;
+      border: 0;
+      padding: 0;
+      cursor: pointer;
+    }
+
+    button:disabled {
+      cursor: default;
+    }
+
+    a {
+      color: inherit;
+    }
+
+    h1, h2, h3, h4, p, ul, ol, dl, dd, dt, figure {
+      margin: 0;
+    }
+
+    ul, ol {
+      list-style: none;
+      padding: 0;
+    }
+
+    .font-serif {
+      font-family: var(--font-serif);
+    }
+
+    .font-mono {
+      font-family: var(--font-mono);
+    }
+
+    .tabular-nums {
+      font-variant-numeric: tabular-nums;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      padding: 0;
+      margin: -1px;
+      overflow: hidden;
+      clip: rect(0, 0, 0, 0);
+      white-space: nowrap;
+      border: 0;
+    }
+
+    /* Shell */
+    .shell {
+      min-height: 100dvh;
+      background: var(--papier);
+      color: var(--tinte);
+    }
+
+    .container {
+      max-width: 72rem;
+      margin: 0 auto;
+      padding: 1.25rem 1rem 6rem;
+    }
+
+    @media (min-width: 768px) {
+      .container {
+        padding: 2rem 2rem 6rem;
+      }
+    }
+
+    /* Header */
+    .top-header {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .logo-box {
+      width: 2.5rem;
+      height: 2.5rem;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 1rem;
+      background: var(--karte);
+      box-shadow: inset 0 0 0 1px var(--border);
+      text-decoration: none;
+    }
+
+    .logo-box svg {
+      height: 1.5rem;
+      width: auto;
+      display: block;
+    }
+
+    .nav-pill {
+      display: flex;
+      border-radius: 9999px;
+      background: var(--pill);
+      padding: 0.25rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .nav-pill button {
+      border-radius: 9999px;
+      padding: 0.375rem 1rem;
+      color: var(--muted-2);
+      transition: background-color 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-pill button[aria-current="page"] {
+      background: #fff;
+      color: var(--tinte);
+      box-shadow: 0 1px 2px rgba(42, 31, 20, 0.08);
+    }
+
+    .header-right {
+      margin-left: auto;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .badge-mockup {
+      display: none;
+      border-radius: 9999px;
+      background: var(--amber-bg);
+      padding: 0.125rem 0.5rem;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--amber-ink);
+    }
+
+    @media (min-width: 640px) {
+      .badge-mockup {
+        display: inline-block;
+      }
+    }
+
+    .stand-btn {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      border-radius: 9999px;
+      padding: 0.375rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: rgba(255, 255, 255, 0.8);
+      color: var(--muted-1);
+      box-shadow: inset 0 0 0 1px var(--border);
+    }
+
+    .stand-btn:hover {
+      background: #fff;
+    }
+
+    /* Typography helpers */
+    .eyebrow {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted-4);
+    }
+
+    .section-eyebrow {
+      font-size: 12px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.18em;
+      color: var(--muted-4);
+    }
+
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-family: var(--font-serif);
+      font-size: 1.5rem;
+      font-weight: 400;
+      line-height: 1.25;
+      margin-bottom: 0.75rem;
+    }
+
+    .count-pill {
+      border-radius: 9999px;
+      background: var(--pill);
+      padding: 0 0.5rem;
+      font-family: var(--font-sans);
+      font-size: 0.875rem;
+      font-weight: 700;
+      color: var(--tinte);
+    }
+
+    /* Kopf (Heute) */
+    .greeting {
+      margin-top: 0.5rem;
+      font-family: var(--font-serif);
+      font-size: 2.25rem;
+      font-weight: 400;
+      line-height: 1.15;
+    }
+
+    @media (min-width: 768px) {
+      .greeting {
+        font-size: 3.75rem;
+      }
+    }
+
+    .kopf-grid {
+      margin-top: 1.25rem;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 1.25rem;
+    }
+
+    @media (min-width: 1024px) {
+      .kopf-grid {
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto;
+        align-items: start;
+      }
+    }
+
+    .ziel-heading {
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .icon-circle-tiny {
+      width: 1.25rem;
+      height: 1.25rem;
+      display: grid;
+      place-items: center;
+      border-radius: 9999px;
+      color: var(--muted-4);
+    }
+
+    .icon-circle-tiny:hover {
+      background: rgba(255, 255, 255, 0.7);
+      color: var(--tinte);
+    }
+
+    .ziel-text {
+      margin-top: 0.25rem;
+      font-weight: 600;
+      line-height: 1.375;
+    }
+
+    .gerade-text {
+      margin-top: 0.25rem;
+      line-height: 1.375;
+      color: var(--muted-1);
+    }
+
+    .gerade-link {
+      font-weight: 600;
+      color: var(--tinte);
+      text-decoration: none;
+    }
+
+    .gerade-link:hover {
+      text-decoration: underline;
+      text-underline-offset: 2px;
+    }
+
+    /* Widgets */
+    .widgets-row {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      margin: 0 -1rem;
+      padding: 0 1rem 0.25rem;
+      scroll-snap-type: x proximity;
+    }
+
+    @media (min-width: 1024px) {
+      .widgets-row {
+        margin: 0;
+        padding: 0 0 0.25rem;
+      }
+    }
+
+    .widget-card {
+      position: relative;
+      min-width: 150px;
+      flex-shrink: 0;
+      scroll-snap-align: start;
+      border-radius: 1.5rem;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 0.875rem;
+      box-shadow: inset 0 0 0 1px var(--border);
+    }
+
+    .widget-title {
+      margin-bottom: 0.5rem;
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted-4);
+    }
+
+    .wetter-body {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .widget-big {
+      font-size: 1.5rem;
+      font-weight: 600;
+      line-height: 1;
+    }
+
+    .widget-sub {
+      margin-top: 0.25rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+    }
+
+    .widget-meta {
+      font-size: 11px;
+      color: var(--muted-3);
+    }
+
+    .agents-widget-grid {
+      display: block;
+      font-size: 11px;
+    }
+
+    .agents-group-row {
+      margin-top: 0.5rem;
+      border-top: 1px solid var(--border);
+      padding-top: 0.375rem;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.125rem 0.625rem;
+      color: var(--muted-3);
+    }
+
+    /* Filter Bar */
+    .filter-section {
+      margin-top: 2rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .filter-pills {
+      display: flex;
+      border-radius: 9999px;
+      background: var(--pill);
+      padding: 0.25rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .filter-pills button {
+      display: flex;
+      align-items: center;
+      gap: 0.375rem;
+      border-radius: 9999px;
+      padding: 0.375rem 0.75rem;
+      color: var(--muted-2);
+    }
+
+    .filter-pills button[aria-pressed="true"] {
+      background: #fff;
+      color: var(--tinte);
+      box-shadow: 0 1px 2px rgba(42, 31, 20, 0.08);
+    }
+
+    .filter-count {
+      font-size: 0.75rem;
+      color: var(--muted-1);
+    }
+
+    .search-input {
+      min-width: 0;
+      flex: 1 1 14rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.8);
+      padding: 0.625rem 1rem;
+      font-family: inherit;
+      font-size: 0.875rem;
+      color: var(--tinte);
+      outline: none;
+    }
+
+    .search-input:focus {
+      border-color: #c9a77a;
+      box-shadow: 0 0 0 2px rgba(165, 77, 13, 0.25);
+    }
+
+    /* Morgensicht */
+    .morgen-section {
+      margin-top: 1.5rem;
+    }
+
+    .morgen-toggle {
+      display: flex;
+      width: 100%;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 0.75rem;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 0.75rem 1rem;
+      text-align: left;
+      box-shadow: inset 0 0 0 1px var(--border);
+      transition: background-color 0.15s ease;
+    }
+
+    .morgen-toggle:hover {
+      background: #fff;
+    }
+
+    .morgen-grid {
+      margin-top: 0.75rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 768px) {
+      .morgen-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .morgen-box {
+      overflow: hidden;
+      border-radius: 1.5rem;
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: inset 0 0 0 1px var(--border);
+    }
+
+    .morgen-box.warn {
+      border: 1px solid var(--amber-ring);
+      background: var(--amber-soft);
+      color: var(--amber-dark);
+      box-shadow: none;
+    }
+
+    .morgen-row {
+      display: flex;
+      width: 100%;
+      align-items: flex-start;
+      gap: 0.625rem;
+      border-bottom: 1px solid var(--line);
+      padding: 0.625rem 1rem;
+      text-align: left;
+    }
+
+    .morgen-row:last-child {
+      border-bottom: 0;
+    }
+
+    .morgen-row:hover {
+      background: #fff;
+    }
+
+    .morgen-box.warn .morgen-row {
+      border-bottom-color: rgba(243, 201, 139, 0.7);
+    }
+
+    .morgen-box.warn .morgen-row:hover {
+      background: #ffe6c2;
+    }
+
+    /* Zuerst erledigen */
+    .zuerst-section {
+      margin-top: 1.5rem;
+    }
+
+    .zuerst-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 768px) {
+      .zuerst-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .erst-karte {
+      position: relative;
+      display: flex;
+      min-width: 0;
+      flex-direction: column;
+      border-radius: 28px;
+      border: 1px solid var(--border);
+      background: var(--karte);
+      padding: 1.25rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .erst-top {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+    }
+
+    .erst-num {
+      font-family: var(--font-serif);
+      font-size: 3rem;
+      line-height: 1;
+      color: var(--border-strong);
+      flex-shrink: 0;
+    }
+
+    .erst-badges {
+      display: flex;
+      min-width: 0;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.375rem;
+      padding-top: 0.25rem;
+    }
+
+    .quick-actions {
+      margin-left: auto;
+      display: flex;
+      flex-shrink: 0;
+      gap: 0.25rem;
+      border-radius: 9999px;
+      background: #fff;
+      padding: 0.25rem;
+      box-shadow: inset 0 0 0 1px var(--border);
+    }
+
+    .quick-btn {
+      position: relative;
+      width: 2rem;
+      height: 2rem;
+      display: grid;
+      place-items: center;
+      border-radius: 9999px;
+    }
+
+    .quick-btn:hover {
+      background: var(--amber-soft);
+    }
+
+    .erst-body {
+      margin-top: 1rem;
+      min-width: 0;
+      text-align: left;
+    }
+
+    .erst-body h3 {
+      font-size: 1.25rem;
+      font-weight: 600;
+      line-height: 1.28;
+      letter-spacing: -0.01em;
+    }
+
+    .erst-body p {
+      margin-top: 0.375rem;
+      font-size: 0.875rem;
+      color: var(--muted-3);
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .erst-footer {
+      margin-top: auto;
+      padding-top: 0.75rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      color: var(--muted-2);
+    }
+
+    .erst-body + .erst-footer {
+      margin-top: 1.25rem;
+    }
+
+    .avatar-dot {
+      width: 1.75rem;
+      height: 1.75rem;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 9999px;
+      background: var(--tinte);
+      font-size: 10px;
+      font-weight: 700;
+      color: var(--karte);
+    }
+
+    .open-chevron-btn {
+      width: 1.75rem;
+      height: 1.75rem;
+      flex-shrink: 0;
+      display: grid;
+      place-items: center;
+      border-radius: 9999px;
+      box-shadow: inset 0 0 0 1px var(--border-strong);
+    }
+
+    /* Verschoben-Hinweis */
+    .verschoben-grid {
+      margin-top: 0.75rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 768px) {
+      .verschoben-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .verschoben-card {
+      border-radius: 24px;
+      border: 1px dashed var(--border-strong);
+      background: rgba(255, 255, 255, 0.5);
+      padding: 1rem;
+    }
+
+    /* Badges & Dots */
+    .pill-art {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 0.125rem 0.5rem;
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--muted-1);
+    }
+
+    .pill-projekt {
+      display: inline-flex;
+      min-width: 0;
+      align-items: center;
+      gap: 0.375rem;
+      border-radius: 9999px;
+      background: #fff;
+      padding: 0.125rem 0.5rem;
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--muted-1);
+      box-shadow: inset 0 0 0 1px var(--border);
+    }
+
+    .pill-blocker {
+      border-radius: 9999px;
+      background: var(--amber-bg);
+      padding: 0.125rem 0.5rem;
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--amber-ink);
+    }
+
+    .pill-prio {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+      border-radius: 9999px;
+      padding: 0.125rem 0.375rem;
+      font-size: 10px;
+      font-weight: 700;
+    }
+
+    .pill-prio.hoch {
+      background: var(--red-bg);
+      color: var(--red-ink);
+    }
+
+    .pill-prio.niedrig {
+      background: rgba(234, 217, 191, 0.6);
+      color: var(--muted-2);
+    }
+
+    .pill-label {
+      border-radius: 0.375rem;
+      background: var(--line);
+      padding: 0.125rem 0.375rem;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted-1);
+    }
+
+    .pill-gateway {
+      border-radius: 0.25rem;
+      border: 1px solid currentColor;
+      padding: 0 0.25rem;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      opacity: 0.7;
+    }
+
+    .pill-kanban {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.375rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 0.125rem 0.375rem;
+      font-size: 10px;
+      font-weight: 600;
+      color: var(--muted-1);
+    }
+
+    .dot {
+      width: 0.375rem;
+      height: 0.375rem;
+      border-radius: 9999px;
+      flex-shrink: 0;
+      display: inline-block;
+    }
+
+    .dot-md {
+      width: 0.5rem;
+      height: 0.5rem;
+    }
+
+    .dot-sky { background: #0ea5e9; }
+    .dot-emerald { background: #10b981; }
+    .dot-violet { background: #8b5cf6; }
+    .dot-rose { background: #f43f5e; }
+    .dot-amber { background: #f59e0b; }
+    .dot-ready { background: #38bdf8; }
+    .dot-offline { background: #d9c7ad; }
+    .dot-red { background: #a5320d; }
+
+    /* Wartet auch auf dich */
+    .wartet-section {
+      margin-top: 2rem;
+    }
+
+    .wartet-grid {
+      margin-top: 0.75rem;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+
+    @media (min-width: 768px) {
+      .wartet-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    .group-heading {
+      margin-bottom: 0.375rem;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.16em;
+      color: var(--muted-4);
+    }
+
+    .group-list {
+      overflow: hidden;
+      border-radius: 1.5rem;
+      background: rgba(255, 255, 255, 0.8);
+      box-shadow: inset 0 0 0 1px var(--border);
+    }
+
+    .group-row {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      gap: 0.75rem;
+      border-bottom: 1px solid var(--line);
+      padding: 0.75rem 1rem;
+      text-align: left;
+    }
+
+    .group-row:last-child {
+      border-bottom: 0;
+    }
+
+    .group-row:hover {
+      background: #fff;
+    }
+
+    /* Projekte */
+    .projekte-section {
+      margin-top: 2rem;
+    }
+
+    .projekte-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0.75rem;
+    }
+
+    @media (min-width: 640px) {
+      .projekte-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .projekte-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+      }
+    }
+
+    .projekt-card {
+      display: block;
+      min-width: 0;
+      border-radius: 26px;
+      background: rgba(255, 255, 255, 0.8);
+      padding: 1rem;
+      text-align: left;
+      box-shadow: inset 0 0 0 1px var(--border);
+      transition: background-color 0.15s ease;
+    }
+
+    .projekt-card:hover {
+      background: #fff;
+    }
+
+    .projekt-top {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+    }
+
+    .milestone-track {
+      margin-top: 1rem;
+      display: flex;
+    }
+
+    .milestone-step {
+      position: relative;
+      min-width: 0;
+      flex: 1;
+    }
+
+    .milestone-line-left {
+      position: absolute;
+      left: 0;
+      right: 50%;
+      top: 7px;
+      height: 2px;
+      background: #e6d6bf;
+    }
+
+    .milestone-line-right {
+      position: absolute;
+      left: 50%;
+      right: 0;
+      top: 7px;
+      height: 2px;
+      background: #e6d6bf;
+    }
+
+    .milestone-dot {
+      position: relative;
+      margin: 0 auto;
+      display: block;
+      width: 1rem;
+      height: 1rem;
+      border-radius: 9999px;
+      border: 2px solid var(--border-strong);
+      background: #fff;
+    }
+
+    .projekt-zahlen {
+      margin-top: 1rem;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 0.5rem;
+      text-align: center;
+    }
+
+    .projekt-zahl-box {
+      border-radius: 1rem;
+      padding: 0.375rem 0.25rem;
+      background: rgba(246, 236, 221, 0.7);
+    }
+
+    .projekt-zahl-box.loud {
+      background: var(--amber-bg);
+      color: var(--amber-ink);
+    }
+
+    /* Board View */
+    .board-head {
+      margin-bottom: 1.25rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 0.75rem 1rem;
+    }
+
+    .board-title {
+      font-family: var(--font-serif);
+      font-size: 1.875rem;
+      font-weight: 400;
+      line-height: 1.2;
+    }
+
+    @media (min-width: 768px) {
+      .board-title {
+        font-size: 2.25rem;
+      }
+    }
+
+    .gateway-pills {
+      display: flex;
+      border-radius: 9999px;
+      background: var(--pill);
+      padding: 0.25rem;
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    @media (min-width: 768px) {
+      .gateway-pills {
+        margin-left: auto;
+      }
+    }
+
+    .gateway-pills button {
+      border-radius: 9999px;
+      padding: 0.375rem 0.75rem;
+      color: var(--muted-2);
+    }
+
+    .gateway-pills button[aria-pressed="true"] {
+      background: #fff;
+      color: var(--tinte);
+      box-shadow: 0 1px 2px rgba(42, 31, 20, 0.08);
+    }
+
+    .agents-bar {
+      margin-bottom: 1rem;
+      border-radius: 1.5rem;
+      background: rgba(255, 255, 255, 0.6);
+      padding: 0.5rem;
+      box-shadow: inset 0 0 0 1px var(--border);
+    }
+
+    .agents-bar-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 0.25rem 0.75rem;
+      padding: 0.25rem 0.375rem;
+      font-size: 0.75rem;
+    }
+
+    .agents-cards-scroll {
+      display: flex;
+      gap: 0.5rem;
+      overflow-x: auto;
+      margin: 0 -0.5rem;
+      padding: 0.25rem 0.75rem;
+    }
+
+    .agent-mini-card {
+      width: 14rem;
+      flex-shrink: 0;
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 0.625rem;
+    }
+
+    .kanban-board {
+      display: flex;
+      gap: 0.75rem;
+      overflow-x: auto;
+      margin: 0 -1rem;
+      padding: 0 1rem 1rem;
+      scroll-snap-type: x mandatory;
+    }
+
+    @media (min-width: 768px) {
+      .kanban-board {
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        align-items: start;
+        overflow: visible;
+      }
+    }
+
+    .kanban-col {
+      display: flex;
+      min-height: 10rem;
+      width: 82vw;
+      min-width: 0;
+      flex-shrink: 0;
+      scroll-snap-align: center;
+      flex-direction: column;
+      border-radius: 1.5rem;
+      background: var(--board);
+      padding: 0.5rem;
+    }
+
+    @media (min-width: 768px) {
+      .kanban-col {
+        width: auto;
+      }
+    }
+
+    .kanban-col.hot {
+      background: var(--amber-bg);
+      box-shadow: inset 0 0 0 1px var(--amber-ring);
+    }
+
+    .kanban-col-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.25rem 0.375rem 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--muted-1);
+    }
+
+    .kachel {
+      position: relative;
+      min-width: 0;
+      border-radius: 1rem;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 0.75rem;
+    }
+
+    .kachel + .kachel {
+      margin-top: 0.5rem;
+    }
+
+    .kachel:hover {
+      border-color: #c9a77a;
+    }
+
+    .kachel.dim {
+      opacity: 0.6;
+    }
+
+    .kachel-clock {
+      position: absolute;
+      right: 0.5rem;
+      top: 0.5rem;
+      width: 1.5rem;
+      height: 1.5rem;
+      display: grid;
+      place-items: center;
+      border-radius: 9999px;
+      color: var(--tinte);
+    }
+
+    .kachel-clock:hover {
+      background: var(--amber-soft);
+    }
+
+    .kachel-cta {
+      margin-top: 0.625rem;
+      display: flex;
+      width: 100%;
+      align-items: center;
+      justify-content: center;
+      gap: 0.375rem;
+      border-radius: 9999px;
+      background: var(--tinte);
+      padding: 0.375rem 0.75rem;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--karte);
+    }
+
+    /* FAB + */
+    .fab {
+      position: fixed;
+      bottom: 1.5rem;
+      left: 1.25rem;
+      z-index: 30;
+      width: 3.5rem;
+      height: 3.5rem;
+      display: grid;
+      place-items: center;
+      border-radius: 9999px;
+      background: var(--tinte);
+      color: var(--karte);
+      font-size: 1.875rem;
+      font-weight: 300;
+      box-shadow: var(--shadow-fab);
+    }
+
+    @media (min-width: 768px) {
+      .fab {
+        bottom: 2rem;
+        left: auto;
+        right: 2rem;
+      }
+    }
+
+    /* Sheet / Detail Overlay */
+    .sheet-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      background: rgba(0, 0, 0, 0.4);
+      backdrop-filter: blur(2px);
+    }
+
+    @media (min-width: 768px) {
+      .sheet-backdrop {
+        align-items: center;
+        padding: 1.5rem;
+      }
+    }
+
+    .sheet-panel {
+      position: relative;
+      display: flex;
+      width: 100%;
+      max-height: 88dvh;
+      flex-direction: column;
+      overflow: hidden;
+      border-radius: 28px 28px 0 0;
+      border: 1px solid var(--border);
+      background: var(--karte);
+      color: var(--tinte);
+      box-shadow: var(--shadow-sheet);
+    }
+
+    @media (min-width: 768px) {
+      .sheet-panel {
+        width: 640px;
+        max-height: 88vh;
+        border-radius: 28px;
+      }
+    }
+
+    .sheet-close {
+      position: absolute;
+      right: 0.75rem;
+      top: 0.75rem;
+      z-index: 20;
+      width: 2rem;
+      height: 2rem;
+      display: grid;
+      place-items: center;
+      border-radius: 9999px;
+      background: rgba(0, 0, 0, 0.5);
+      color: #fff;
+      font-size: 0.875rem;
+    }
+
+    .sheet-close:hover {
+      background: rgba(0, 0, 0, 0.7);
+    }
+
+    .sheet-scroll {
+      flex: 1;
+      min-height: 0;
+      overflow-y: auto;
+      padding: 1.25rem;
+    }
+
+    @media (min-width: 640px) {
+      .sheet-scroll {
+        padding: 1.5rem;
+      }
+    }
+
+    .sheet-footer {
+      flex-shrink: 0;
+      border-top: 1px solid var(--border);
+      background: rgba(255, 250, 242, 0.95);
+      padding: 0.75rem 1.25rem;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      flex: 1;
+      min-width: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border-radius: 9999px;
+      background: var(--tinte);
+      padding: 0.75rem 1rem;
+      font-weight: 600;
+      color: var(--karte);
+    }
+
+    .btn-primary:hover {
+      background: #000;
+    }
+
+    .btn-secondary {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      border-radius: 9999px;
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      padding: 0.75rem 1.25rem;
+      font-weight: 600;
+      color: var(--tinte);
+    }
+
+    .btn-secondary:hover {
+      background: var(--amber-hover);
+    }
+
+    .detail-box {
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.75);
+      padding: 0.75rem;
+    }
+
+    .detail-hint {
+      border-radius: 0.75rem;
+      border: 1px solid var(--amber-ring);
+      background: var(--amber-soft);
+      padding: 0.75rem;
+      font-size: 0.875rem;
+    }
+
+    .option-card {
+      display: flex;
+      width: 100%;
+      align-items: center;
+      gap: 0.75rem;
+      border-radius: 0.75rem;
+      border: 1px solid var(--border);
+      background: #fff;
+      padding: 0.75rem;
+      text-align: left;
+    }
+
+    .option-card.recommended {
+      border: 2px solid #e07a2e;
+    }
+
+    .option-radio {
+      width: 1.25rem;
+      height: 1.25rem;
+      flex-shrink: 0;
+      border-radius: 9999px;
+      border: 1px solid var(--border-strong);
+      display: grid;
+      place-items: center;
+      font-size: 11px;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    .truncate {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .line-clamp-3 {
+      display: -webkit-box;
+      -webkit-line-clamp: 3;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+
+    .line-clamp-4 {
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <div class="container">
+      <!-- HEADER -->
+      <header class="top-header">
+        <a href="#heute" class="logo-box" aria-label="Open Agency Dashboard" onclick="switchView('heute'); return false;">
+          <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40" role="img" aria-labelledby="oa-title">
+            <title id="oa-title">Open Agency Dashboard</title>
+            <defs>
+              <linearGradient id="oa-grad" x1="0" y1="4" x2="0" y2="36" gradientUnits="userSpaceOnUse">
+                <stop offset="0" stop-color="#2a1f14" />
+                <stop offset=".55" stop-color="#7a4a0c" />
+                <stop offset="1" stop-color="#e07a2e" />
+              </linearGradient>
+            </defs>
+            <circle cx="14.5" cy="20" r="7.5" fill="none" stroke="url(#oa-grad)" stroke-width="3.6" />
+            <path d="M24.5 27.5 30 12.5 35.5 27.5M26.5 23h7" fill="none" stroke="url(#oa-grad)" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round" />
+          </svg>
+        </a>
+
+        <nav class="nav-pill" aria-label="Ansicht">
+          <button type="button" id="nav-heute" aria-current="page" onclick="switchView('heute')">Heute</button>
+          <button type="button" id="nav-board" onclick="switchView('board')">Board</button>
+        </nav>
+
+        <div class="header-right">
+          <span class="badge-mockup" title="Gefrorenes Standalone-HTML-Mockup mit Fake-Daten">Testdaten</span>
+          <button type="button" class="stand-btn" title="Gefrorener Mockup-Stand">
+            <svg width="14" height="14" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M13.5 8a5.5 5.5 0 1 1-1.6-3.9" />
+              <path d="M13.6 2.2v2.9h-2.9" />
+            </svg>
+            <span class="tabular-nums">Stand 12:14</span>
+          </button>
+        </div>
+      </header>
+
+      <!-- ===================== ANSICHT: HEUTE ===================== -->
+      <main id="view-heute">
+        <!-- Kopf -->
+        <section>
+          <p class="eyebrow">Samstag, 12. Dezember</p>
+          <h1 class="greeting">Guten Tag, Alex.</h1>
+
+          <div class="kopf-grid">
+            <!-- Ziel -->
+            <div>
+              <h2 class="eyebrow ziel-heading">
+                Ziel
+                <span class="icon-circle-tiny" title="Ziel ändern">
+                  <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                    <path d="M2.5 13.5l.6-3L10.6 3a1.4 1.4 0 0 1 2 0l.4.4a1.4 1.4 0 0 1 0 2L5.5 12.9z" />
+                  </svg>
+                </span>
+              </h2>
+              <p class="ziel-text">Agency-Review-UI einfrieren und offene Agent-Freigaben durchsehen.</p>
+            </div>
+
+            <!-- Gerade jetzt -->
+            <div>
+              <h2 class="eyebrow">Gerade jetzt</h2>
+              <p class="gerade-text">
+                <a href="#karte-108" class="gerade-link" onclick="openDetail(108); return false;">Onboarding-E-Mail &amp; Landingpage senden</a>
+                bis 14:00
+                <span style="color: var(--muted-3);"> · Kalender</span>.
+                <strong style="color: var(--tinte);">7 Karten</strong> warten auf dich.
+              </p>
+            </div>
+
+            <!-- Widget-Leiste -->
+            <div class="widgets-row">
+              <!-- Wetter -->
+              <div class="widget-card">
+                <div class="widget-title">Wetter · Berlin</div>
+                <div class="wetter-body">
+                  <svg width="44" height="38" viewBox="0 0 44 38" aria-hidden="true">
+                    <circle cx="15" cy="13" r="9" fill="#f6b04a" />
+                    <path d="M12 30h22a8 8 0 0 0 0-16 11 11 0 0 0-21 3 6.5 6.5 0 0 0-1 13z" fill="#fff" stroke="#e6d6bf" />
+                  </svg>
+                  <div>
+                    <div class="widget-big">7°</div>
+                    <div class="widget-sub">Leicht bewölkt</div>
+                    <div class="widget-meta">H 9° T 3°</div>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Nächster Termin -->
+              <div class="widget-card">
+                <div class="widget-title">Nächster Termin</div>
+                <div style="max-width: 12rem;">
+                  <div class="widget-big">14:30</div>
+                  <div class="widget-sub line-clamp-2">Weekly Sync · Nordlicht GmbH</div>
+                  <div class="widget-meta truncate">in 2 Std · Google Meet</div>
+                </div>
+              </div>
+
+              <!-- Agents -->
+              <div class="widget-card">
+                <div class="widget-title">Agents</div>
+                <div class="agents-widget-grid">
+                  <div class="widget-big" style="white-space: nowrap;">
+                    3 <span style="font-size: 0.875rem; font-weight: 500; color: var(--muted-3);">arbeiten · 2 warten</span>
+                  </div>
+                  <ul class="agents-group-row">
+                    <li style="display: flex; align-items: center; gap: 0.375rem;">
+                      <span style="font-weight: 600;">Cloud</span>
+                      <span style="display: inline-flex; align-items: center; gap: 0.25rem;"><span class="dot dot-md dot-emerald"></span>1</span>
+                      <span style="display: inline-flex; align-items: center; gap: 0.25rem;"><span class="dot dot-md dot-amber"></span>1</span>
+                      <span style="display: inline-flex; align-items: center; gap: 0.25rem;"><span class="dot dot-md dot-ready"></span>1</span>
+                    </li>
+                    <li style="display: flex; align-items: center; gap: 0.375rem;">
+                      <span style="font-weight: 600;">Local</span>
+                      <span style="display: inline-flex; align-items: center; gap: 0.25rem;"><span class="dot dot-md dot-emerald"></span>2</span>
+                      <span style="display: inline-flex; align-items: center; gap: 0.25rem;"><span class="dot dot-md dot-amber"></span>1</span>
+                    </li>
+                  </ul>
+                  <button type="button" onclick="switchView('board')" style="margin-top: 0.375rem; font-weight: 600; color: var(--amber-ink); text-decoration: underline; text-underline-offset: 2px;">
+                    Alle im Board
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Filter -->
+        <section class="filter-section">
+          <div class="filter-bar">
+            <div class="filter-pills" role="group" aria-label="Bereich filtern">
+              <button type="button" aria-pressed="true" data-bereich="alle" onclick="filterBereich('alle')">Alle <span class="filter-count tabular-nums">7</span></button>
+              <button type="button" aria-pressed="false" data-bereich="Intern" onclick="filterBereich('Intern')">Intern <span class="filter-count tabular-nums">3</span></button>
+              <button type="button" aria-pressed="false" data-bereich="Kunden" onclick="filterBereich('Kunden')">Kunden <span class="filter-count tabular-nums">3</span></button>
+              <button type="button" aria-pressed="false" data-bereich="Backoffice" onclick="filterBereich('Backoffice')">Backoffice <span class="filter-count tabular-nums">1</span></button>
+            </div>
+            <input type="search" class="search-input" placeholder="Alle Karten durchsuchen" aria-label="Alle Karten durchsuchen" readonly />
+          </div>
+        </section>
+
+        <!-- Morgensicht ("Seit gestern Abend") -->
+        <section class="morgen-section">
+          <button type="button" class="morgen-toggle" id="morgen-btn" aria-expanded="false" onclick="toggleMorgen()">
+            <span class="font-serif" style="font-size: 1.25rem; line-height: 1.375;">Seit gestern Abend</span>
+            <span style="min-width: 0; flex: 1; font-size: 0.875rem; font-weight: 600; color: var(--amber-dark);">
+              2 fertig, 1 Ausfall, 2 neu für dich · 4 Agents aktiv
+            </span>
+            <span id="morgen-caret" style="margin-left: auto; flex-shrink: 0; font-size: 0.75rem; font-weight: 600; color: var(--muted-1);">Aufklappen ▾</span>
+          </button>
+
+          <div id="morgen-body" class="morgen-grid hidden">
+            <div>
+              <h3 class="group-heading" style="color: var(--muted-1);">Fertig geworden <span class="count-pill" style="font-size: 11px; padding: 0.125rem 0.375rem;">2</span></h3>
+              <div class="morgen-box">
+                <button type="button" class="morgen-row" onclick="openDetail(138)">
+                  <span class="dot dot-md dot-emerald" style="margin-top: 0.375rem;"></span>
+                  <span style="min-width: 0; flex: 1;">
+                    <span class="truncate" style="display: block; font-size: 0.875rem; font-weight: 600;">Staging-Backup für Dezember verifizieren</span>
+                    <span class="truncate" style="display: block; font-size: 0.75rem; color: var(--muted-1);">#138 · Atlas · 08:12</span>
+                  </span>
+                  <span style="color: var(--muted-1);">›</span>
+                </button>
+                <button type="button" class="morgen-row" onclick="openDetail(140)">
+                  <span class="dot dot-md dot-emerald" style="margin-top: 0.375rem;"></span>
+                  <span style="min-width: 0; flex: 1;">
+                    <span class="truncate" style="display: block; font-size: 0.875rem; font-weight: 600;">Nordlicht: Datenschutzerklärung aktualisieren</span>
+                    <span class="truncate" style="display: block; font-size: 0.75rem; color: var(--muted-1);">#140 · Nova · gestern 21:40</span>
+                  </span>
+                  <span style="color: var(--muted-1);">›</span>
+                </button>
+              </div>
+            </div>
+
+            <div>
+              <h3 class="group-heading" style="color: var(--amber-dark);">Ausgefallen <span class="count-pill" style="background: #ffe2b8; color: var(--amber-dark); font-size: 11px; padding: 0.125rem 0.375rem;">1</span></h3>
+              <div class="morgen-box warn">
+                <button type="button" class="morgen-row" onclick="openDetail(142)">
+                  <span class="dot dot-md dot-red" style="margin-top: 0.375rem;"></span>
+                  <span style="min-width: 0; flex: 1;">
+                    <span class="truncate" style="display: block; font-size: 0.875rem; font-weight: 600;">Nächtlicher Prüflauf für den CSV-Import</span>
+                    <span class="truncate" style="display: block; font-size: 0.75rem; color: var(--amber-dark);">#142 · Endpunkt /import antwortet mit 500 · 03:18</span>
+                  </span>
+                  <span style="color: var(--amber-dark);">›</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Zuerst erledigen -->
+        <section class="zuerst-section">
+          <h2 class="section-title">
+            Zuerst erledigen <span class="count-pill">3</span>
+          </h2>
+
+          <div class="zuerst-grid">
+            <!-- Karte 1: Entscheidung (Blocker + Hoch) -->
+            <article class="erst-karte">
+              <div class="erst-top">
+                <span class="erst-num">1</span>
+                <div class="erst-badges">
+                  <span class="pill-art"><span class="dot dot-sky"></span>Entscheiden</span>
+                  <span class="pill-blocker" title="Blocker: Ein Agent kann ohne dich nicht weiter.">Blocker</span>
+                  <span class="pill-prio hoch">▲ Hoch</span>
+                  <span class="pill-projekt"><span class="dot dot-md" style="background: #5b4fe9;"></span><span class="truncate">Agency Core</span></span>
+                  <span class="pill-label">agency</span>
+                </div>
+                <div class="quick-actions">
+                  <button type="button" class="quick-btn" title="Verschieben" aria-label="Verschieben">
+                    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6.5" /><path d="M8 4.5V8l2.5 1.5" stroke-linecap="round" /></svg>
+                  </button>
+                  <button type="button" class="quick-btn" title="Öffnen" aria-label="Öffnen" onclick="openDetail(104)">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" /></svg>
+                  </button>
+                </div>
+              </div>
+
+              <button type="button" class="erst-body" onclick="openDetail(104)">
+                <h3 class="line-clamp-4">Welchen Anbieter nehmen wir für den Newsletter-Versand?</h3>
+                <p>Drei Anbieter geprüft (EU-Hosting, Preis/400 Kontakte, API-Import). Empfehlung: Anbieter A.</p>
+              </button>
+
+              <div class="erst-footer">
+                <span class="avatar-dot">AT</span>
+                <span style="min-width: 0; line-height: 1.25;">
+                  <span class="truncate" style="display: block; font-weight: 600; color: var(--tinte);">Atlas</span>
+                  wartet seit 5 Std
+                </span>
+                <button type="button" class="open-chevron-btn" style="margin-left: auto;" aria-label="Karte öffnen" onclick="openDetail(104)">›</button>
+              </div>
+            </article>
+
+            <!-- Karte 2: Freigabe (Sofort + Fällig morgen) -->
+            <article class="erst-karte">
+              <div class="erst-top">
+                <span class="erst-num">2</span>
+                <div class="erst-badges">
+                  <span class="pill-art"><span class="dot dot-emerald"></span>Freigeben</span>
+                  <span class="pill-blocker">Blocker</span>
+                  <span class="pill-prio hoch">▲ Sofort</span>
+                  <span class="pill-projekt"><span class="dot dot-md" style="background: #0f9d8a;"></span><span class="truncate">Nordlicht GmbH</span></span>
+                  <span class="pill-label">awaiting-go</span>
+                </div>
+                <div class="quick-actions">
+                  <button type="button" class="quick-btn" title="Freigeben · go für diesen Schritt" aria-label="Freigeben">✓</button>
+                  <button type="button" class="quick-btn" title="Verschieben" aria-label="Verschieben">
+                    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6.5" /><path d="M8 4.5V8l2.5 1.5" stroke-linecap="round" /></svg>
+                  </button>
+                  <button type="button" class="quick-btn" title="Öffnen" aria-label="Öffnen" onclick="openDetail(108)">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" /></svg>
+                  </button>
+                </div>
+              </div>
+
+              <button type="button" class="erst-body" onclick="openDetail(108)">
+                <h3 class="line-clamp-4">Onboarding-E-Mail &amp; Angebotsseite für Nordlicht senden</h3>
+                <p>E-Mail-Entwurf im Template vorgelegt + Live-Seite /angebot nach Check freigeben.</p>
+              </button>
+
+              <div class="erst-footer">
+                <span class="avatar-dot">FO</span>
+                <span style="min-width: 0; line-height: 1.25;">
+                  <span class="truncate" style="display: block; font-weight: 600; color: var(--tinte);">Forge</span>
+                  wartet seit 2 Std
+                </span>
+                <span style="margin-left: auto; flex-shrink: 0; font-weight: 500;">bis morgen</span>
+                <button type="button" class="open-chevron-btn" aria-label="Karte öffnen" onclick="openDetail(108)">›</button>
+              </div>
+            </article>
+
+            <!-- Karte 3: Ansehen / Ergebnis (Rechnungs-PDF & Wochenbericht) -->
+            <article class="erst-karte">
+              <div class="erst-top">
+                <span class="erst-num">3</span>
+                <div class="erst-badges">
+                  <span class="pill-art"><span class="dot dot-violet"></span>Ansehen</span>
+                  <span class="pill-projekt"><span class="dot dot-md" style="background: #0f9d8a;"></span><span class="truncate">Nordlicht GmbH</span></span>
+                  <span class="pill-label">review</span>
+                </div>
+                <div class="quick-actions">
+                  <button type="button" class="quick-btn" title="Verschieben" aria-label="Verschieben">
+                    <svg width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6.5" /><path d="M8 4.5V8l2.5 1.5" stroke-linecap="round" /></svg>
+                  </button>
+                  <button type="button" class="quick-btn" title="Ansehen · öffnet die Karte mit Ergebnis und Anhängen" aria-label="Ansehen" onclick="openDetail(112)">
+                    <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 11.5l7-7M6 4.5h5.5V10" /></svg>
+                  </button>
+                </div>
+              </div>
+
+              <button type="button" class="erst-body" onclick="openDetail(112)">
+                <h3 class="line-clamp-4">Rechnungs-PDF November &amp; Wochenbericht KW 49 prüfen</h3>
+                <p>PDF-Anhang + Kennzahlen liegen als Ergebnis bereit, inklusive Zahlungsziel-Check.</p>
+              </button>
+
+              <div class="erst-footer">
+                <span class="avatar-dot">NO</span>
+                <span style="min-width: 0; line-height: 1.25;">
+                  <span class="truncate" style="display: block; font-weight: 600; color: var(--tinte);">Nova</span>
+                  wartet seit 1 Tag
+                </span>
+                <span style="margin-left: auto; flex-shrink: 0; font-weight: 600; color: var(--red-ink);">seit gestern</span>
+                <button type="button" class="open-chevron-btn" aria-label="Karte öffnen" onclick="openDetail(112)">›</button>
+              </div>
+            </article>
+          </div>
+
+          <!-- Verschoben-Hinweis -->
+          <div class="verschoben-grid">
+            <div class="verschoben-card">
+              <span style="border-radius: 9999px; background: var(--pill); padding: 0.125rem 0.625rem; font-size: 10px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.14em; color: var(--muted-2);">Verschoben</span>
+              <button type="button" class="line-clamp-3" onclick="openDetail(121)" style="margin-top: 0.5rem; display: block; width: 100%; text-align: left; font-weight: 600; line-height: 1.375;">
+                Entwurf für das neue Marken-Icon ansehen
+              </button>
+              <p style="margin-top: 0.25rem; font-size: 0.875rem; color: var(--muted-2);">Ab morgen 09:00 wieder auf deiner Liste.</p>
+              <div style="margin-top: 0.75rem; display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem;">
+                <span style="color: var(--muted-3);">Kalendereintrag folgt</span>
+                <button type="button" style="margin-left: auto; font-weight: 600; color: var(--amber-ink); text-decoration: underline; text-underline-offset: 2px;">Zurückholen</button>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Projekte -->
+        <section class="projekte-section">
+          <h2 class="section-eyebrow" style="display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.75rem;">
+            Projekte <span class="count-pill" style="font-size: 11px; letter-spacing: 0;">3</span>
+          </h2>
+
+          <div class="projekte-grid">
+            <!-- Projekt 1: Agency Core -->
+            <div class="projekt-card">
+              <div class="projekt-top">
+                <svg width="56" height="56" role="img" aria-label="50 % der Meilensteine erledigt" style="flex-shrink: 0;">
+                  <circle cx="28" cy="28" r="23" fill="none" stroke="#efe2cf" stroke-width="6" />
+                  <circle cx="28" cy="28" r="23" fill="none" stroke="#5b4fe9" stroke-width="6" stroke-linecap="round" stroke-dasharray="144.51" stroke-dashoffset="72.25" transform="rotate(-90 28 28)" />
+                  <text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" fill="#2a1f14" font-weight="700" font-size="13">50</text>
+                </svg>
+                <div style="min-width: 0;">
+                  <div class="truncate" style="font-weight: 600;">Agency Core</div>
+                  <div class="truncate" style="font-size: 0.875rem; color: var(--muted-3);">Die Agentur läuft ohne tägliche Handarbeit.</div>
+                </div>
+              </div>
+              <ol class="milestone-track" aria-label="Meilensteine: 2 von 4 erledigt">
+                <li class="milestone-step" title="Fundament steht · erledigt">
+                  <span class="milestone-line-right" style="background: #5b4fe9;"></span>
+                  <span class="milestone-dot" style="background: #5b4fe9; border-color: #5b4fe9;"></span>
+                </li>
+                <li class="milestone-step" title="Echte Daten im Board · erledigt">
+                  <span class="milestone-line-left" style="background: #5b4fe9;"></span>
+                  <span class="milestone-line-right" style="background: #5b4fe9;"></span>
+                  <span class="milestone-dot" style="background: #5b4fe9; border-color: #5b4fe9;"></span>
+                </li>
+                <li class="milestone-step" title="Review-Templates & Queue · jetzt dran">
+                  <span class="milestone-line-left" style="background: #5b4fe9;"></span>
+                  <span class="milestone-line-right"></span>
+                  <span class="milestone-dot" style="border-color: #5b4fe9; box-shadow: 0 0 0 4px rgba(91, 79, 233, 0.2);"></span>
+                </li>
+                <li class="milestone-step" title="Abnahme durch Alex · kommt noch">
+                  <span class="milestone-line-left"></span>
+                  <span class="milestone-dot"></span>
+                </li>
+              </ol>
+              <div style="margin-top: 0.75rem; display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--muted-2);">
+                <span class="truncate">Jetzt: <strong style="color: var(--tinte);">Review-Templates & Queue</strong> · bis Mi 16. Dez</span>
+                <span style="margin-left: auto; flex-shrink: 0; border-radius: 9999px; background: var(--amber-bg); padding: 0.125rem 0.5rem; font-weight: 700; color: var(--amber-ink);">3 für dich</span>
+              </div>
+            </div>
+
+            <!-- Projekt 2: Nordlicht GmbH -->
+            <div class="projekt-card">
+              <div class="projekt-top">
+                <svg width="56" height="56" role="img" aria-label="33 % der Meilensteine erledigt" style="flex-shrink: 0;">
+                  <circle cx="28" cy="28" r="23" fill="none" stroke="#efe2cf" stroke-width="6" />
+                  <circle cx="28" cy="28" r="23" fill="none" stroke="#0f9d8a" stroke-width="6" stroke-linecap="round" stroke-dasharray="144.51" stroke-dashoffset="96.82" transform="rotate(-90 28 28)" />
+                  <text x="50%" y="50%" dominant-baseline="central" text-anchor="middle" fill="#2a1f14" font-weight="700" font-size="13">33</text>
+                </svg>
+                <div style="min-width: 0;">
+                  <div class="truncate" style="font-weight: 600;">Nordlicht GmbH</div>
+                  <div class="truncate" style="font-size: 0.875rem; color: var(--muted-3);">Kunden · 5 offen · 1 in Arbeit</div>
+                </div>
+              </div>
+              <ol class="milestone-track" aria-label="Meilensteine: 1 von 3 erledigt">
+                <li class="milestone-step" title="Angebot freigegeben · erledigt">
+                  <span class="milestone-line-right" style="background: #0f9d8a;"></span>
+                  <span class="milestone-dot" style="background: #0f9d8a; border-color: #0f9d8a;"></span>
+                </li>
+                <li class="milestone-step" title="Erste Lieferung · jetzt dran">
+                  <span class="milestone-line-left" style="background: #0f9d8a;"></span>
+                  <span class="milestone-line-right"></span>
+                  <span class="milestone-dot" style="border-color: #0f9d8a; box-shadow: 0 0 0 4px rgba(15, 157, 138, 0.2);"></span>
+                </li>
+                <li class="milestone-step" title="Schlussrechnung · kommt noch">
+                  <span class="milestone-line-left"></span>
+                  <span class="milestone-dot"></span>
+                </li>
+              </ol>
+              <div style="margin-top: 0.75rem; display: flex; align-items: center; gap: 0.5rem; font-size: 0.75rem; color: var(--muted-2);">
+                <span class="truncate">Jetzt: <strong style="color: var(--tinte);">Erste Lieferung</strong></span>
+                <span style="margin-left: auto; flex-shrink: 0; border-radius: 9999px; background: var(--amber-bg); padding: 0.125rem 0.5rem; font-weight: 700; color: var(--amber-ink);">3 für dich</span>
+              </div>
+            </div>
+
+            <!-- Projekt 3: Backoffice (ohne Meilensteine -> ProjektZahlen) -->
+            <div class="projekt-card">
+              <div class="projekt-top">
+                <span style="width: 0.75rem; height: 0.75rem; flex-shrink: 0; border-radius: 0.125rem; background: #e07a2e;"></span>
+                <div style="min-width: 0;">
+                  <div class="truncate" style="font-weight: 600;">Backoffice</div>
+                  <div class="truncate" style="font-size: 0.875rem; color: var(--muted-3);">Backoffice</div>
+                </div>
+              </div>
+              <dl class="projekt-zahlen">
+                <div class="projekt-zahl-box">
+                  <dd class="tabular-nums" style="font-size: 1.125rem; font-weight: 600; line-height: 1.25;">2</dd>
+                  <dt style="font-size: 11px; color: var(--muted-3);">offen</dt>
+                </div>
+                <div class="projekt-zahl-box">
+                  <dd class="tabular-nums" style="font-size: 1.125rem; font-weight: 600; line-height: 1.25;">1</dd>
+                  <dt style="font-size: 11px; color: var(--muted-3);">in Arbeit</dt>
+                </div>
+                <div class="projekt-zahl-box loud">
+                  <dd class="tabular-nums" style="font-size: 1.125rem; font-weight: 600; line-height: 1.25;">1</dd>
+                  <dt style="font-size: 11px; font-weight: 700;">für dich</dt>
+                </div>
+              </dl>
+            </div>
+          </div>
+        </section>
+
+        <!-- Wartet auch auf dich -->
+        <section class="wartet-section">
+          <h2 class="section-title">
+            Wartet auch auf dich <span class="count-pill">4</span>
+          </h2>
+
+          <div class="wartet-grid">
+            <!-- Gruppe: Deine Entscheidung -->
+            <div>
+              <h3 class="group-heading"><span class="dot dot-sky"></span>Deine Entscheidung (1)</h3>
+              <div class="group-list">
+                <button type="button" class="group-row" onclick="openDetail(118)">
+                  <span class="dot dot-md" style="background: #0f9d8a;"></span>
+                  <span style="min-width: 0; flex: 1;">
+                    <span style="display: flex; min-width: 0; align-items: center; gap: 0.375rem;">
+                      <span class="truncate" style="font-size: 0.875rem; font-weight: 600;">Rechnung an Nordlicht: Zahlungsziel 14 oder 30 Tage?</span>
+                    </span>
+                    <span class="truncate" style="display: block; font-size: 0.75rem; color: var(--muted-3);">
+                      Echo · wartet seit 8 Std · heute fällig
+                    </span>
+                  </span>
+                  <span style="color: var(--muted-4);">›</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Gruppe: Deine Freigabe -->
+            <div>
+              <h3 class="group-heading"><span class="dot dot-emerald"></span>Deine Freigabe (1)</h3>
+              <div class="group-list">
+                <button type="button" class="group-row" onclick="openDetail(145)">
+                  <span class="dot dot-md" style="background: #5b4fe9;"></span>
+                  <span style="min-width: 0; flex: 1;">
+                    <span style="display: flex; min-width: 0; align-items: center; gap: 0.375rem;">
+                      <span class="truncate" style="font-size: 0.875rem; font-weight: 600;">YouTube-Video „AI-Native Agency Demo“ veröffentlichen?</span>
+                      <span class="pill-prio hoch">▲ Hoch</span>
+                    </span>
+                    <span class="truncate" style="display: block; font-size: 0.75rem; color: var(--muted-3);">
+                      Spark · wartet seit 3 Std · bis Mo 14. Dez
+                    </span>
+                  </span>
+                  <span style="color: var(--muted-4);">›</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Gruppe: Zum Ansehen -->
+            <div>
+              <h3 class="group-heading"><span class="dot dot-violet"></span>Zum Ansehen (1)</h3>
+              <div class="group-list">
+                <button type="button" class="group-row" onclick="openDetail(148)">
+                  <span class="dot dot-md" style="background: #5b4fe9;"></span>
+                  <span style="min-width: 0; flex: 1;">
+                    <span style="display: flex; min-width: 0; align-items: center; gap: 0.375rem;">
+                      <span class="truncate" style="font-size: 0.875rem; font-weight: 600;">Pitch-Deck „AI-Native Agency“ ansehen</span>
+                    </span>
+                    <span class="truncate" style="display: block; font-size: 0.75rem; color: var(--muted-3);">
+                      Pulse · wartet seit 6 Std · bis morgen
+                    </span>
+                  </span>
+                  <span style="color: var(--muted-4);">›</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Gruppe: Blockiert -->
+            <div>
+              <h3 class="group-heading"><span class="dot dot-rose"></span>Blockiert (1)</h3>
+              <div class="group-list">
+                <button type="button" class="group-row" onclick="openDetail(115)">
+                  <span class="dot dot-md" style="background: #e07a2e;"></span>
+                  <span style="min-width: 0; flex: 1;">
+                    <span style="display: flex; min-width: 0; align-items: center; gap: 0.375rem;">
+                      <span class="truncate" style="font-size: 0.875rem; font-weight: 600;">Reisekostenabrechnung Q4 vervollständigen</span>
+                    </span>
+                    <span class="truncate" style="display: block; font-size: 0.75rem; color: var(--muted-3);">
+                      Ohne Agent · wartet seit 2 Tagen · bis Di 15. Dez
+                    </span>
+                  </span>
+                  <span style="color: var(--muted-4);">›</span>
+                </button>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+
+      <!-- ===================== ANSICHT: BOARD ===================== -->
+      <main id="view-board" class="hidden">
+        <div class="board-head">
+          <div>
+            <h1 class="board-title">Alle Aufgaben</h1>
+            <p style="margin-top: 0.25rem; font-size: 0.875rem; color: var(--muted-2);">
+              Ein Board für Cloud & Local · 14 Aufgaben
+            </p>
+          </div>
+
+          <div class="gateway-pills" role="group" aria-label="Gateway filtern">
+            <button type="button" aria-pressed="true" onclick="filterGateway(this)">Alle</button>
+            <button type="button" aria-pressed="false" onclick="filterGateway(this)">Cloud</button>
+            <button type="button" aria-pressed="false" onclick="filterGateway(this)">Local</button>
+          </div>
+        </div>
+
+        <!-- Agenten-Leiste -->
+        <section class="agents-bar" aria-label="Agents">
+          <div class="agents-bar-head">
+            <h2 style="font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted-1);">Agents</h2>
+            <span style="color: var(--muted-1);">3 arbeiten · 2 warten · 2 Aufgaben in der Agent Queue</span>
+            <span style="display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.75rem; color: var(--muted-3);">
+              <span style="display: inline-flex; align-items: center; gap: 0.375rem;">
+                Cloud <span class="dot dot-md dot-emerald"></span>1 <span class="dot dot-md dot-amber"></span>1 <span class="dot dot-md dot-ready"></span>1
+              </span>
+              <span style="display: inline-flex; align-items: center; gap: 0.375rem;">
+                Local <span class="dot dot-md dot-emerald"></span>2 <span class="dot dot-md dot-amber"></span>1
+              </span>
+            </span>
+          </div>
+
+          <ul class="agents-cards-scroll">
+            <li class="agent-mini-card">
+              <div style="display: flex; align-items: center; gap: 0.375rem;">
+                <span class="dot dot-md dot-emerald"></span>
+                <b class="truncate" style="flex: 1; font-size: 0.875rem;">webhook-sync</b>
+                <span style="font-size: 11px; color: var(--muted-3);">arbeitet</span>
+              </div>
+              <div style="margin-top: 0.25rem; font-size: 0.75rem;">
+                <a href="#karte-130" class="truncate" onclick="openDetail(130); return false;" style="display: block; font-weight: 600; color: var(--amber-ink); text-decoration: underline;">#130 Webhook-Integration</a>
+              </div>
+              <div class="truncate" style="margin-top: 0.125rem; font-size: 11px; color: var(--muted-3);">Forge · Local</div>
+            </li>
+
+            <li class="agent-mini-card">
+              <div style="display: flex; align-items: center; gap: 0.375rem;">
+                <span class="dot dot-md dot-amber"></span>
+                <b class="truncate" style="flex: 1; font-size: 0.875rem;">Atlas</b>
+                <span style="font-size: 11px; color: var(--muted-3);">wartet</span>
+              </div>
+              <div style="margin-top: 0.25rem; font-size: 0.75rem;">
+                <a href="#karte-104" class="truncate" onclick="openDetail(104); return false;" style="display: block; font-weight: 600; color: var(--amber-ink); text-decoration: underline;">#104 Newsletter-Versand</a>
+              </div>
+              <div class="truncate" style="margin-top: 0.125rem; font-size: 11px; color: var(--muted-3);">Cloud Runner · wartet auf Mensch</div>
+              <div class="truncate" style="margin-top: 0.125rem; font-size: 11px; color: var(--muted-1);">Queue: Wartet · Anbieter-Check</div>
+            </li>
+
+            <li class="agent-mini-card">
+              <div style="display: flex; align-items: center; gap: 0.375rem;">
+                <span class="dot dot-md dot-emerald"></span>
+                <b class="truncate" style="flex: 1; font-size: 0.875rem;">Nova</b>
+                <span style="font-size: 11px; color: var(--muted-3);">arbeitet</span>
+              </div>
+              <div style="margin-top: 0.25rem; font-size: 0.75rem;">
+                <a href="#karte-112" class="truncate" onclick="openDetail(112); return false;" style="display: block; font-weight: 600; color: var(--amber-ink); text-decoration: underline;">#112 Rechnungs-PDF &amp; KW 49</a>
+              </div>
+              <div class="truncate" style="margin-top: 0.125rem; font-size: 11px; color: var(--muted-3);">Cloud Runner · erstellt Bericht</div>
+              <div class="truncate" style="margin-top: 0.125rem; font-size: 11px; color: var(--muted-1);">Queue: Review · KW 49</div>
+            </li>
+
+            <li class="agent-mini-card">
+              <div style="display: flex; align-items: center; gap: 0.375rem;">
+                <span class="dot dot-md dot-amber"></span>
+                <b class="truncate" style="flex: 1; font-size: 0.875rem;">brand-assets</b>
+                <span style="font-size: 11px; color: var(--muted-3);">wartet</span>
+              </div>
+              <div style="margin-top: 0.25rem; font-size: 0.75rem;">
+                <a href="#karte-121" class="truncate" onclick="openDetail(121); return false;" style="display: block; font-weight: 600; color: var(--amber-ink); text-decoration: underline;">#121 Icon-Entwürfe</a>
+              </div>
+              <div class="truncate" style="margin-top: 0.125rem; font-size: 11px; color: var(--muted-3);">Pulse · Local</div>
+            </li>
+
+            <li class="agent-mini-card">
+              <div style="display: flex; align-items: center; gap: 0.375rem;">
+                <span class="dot dot-md dot-ready"></span>
+                <b class="truncate" style="flex: 1; font-size: 0.875rem;">Echo</b>
+                <span style="font-size: 11px; color: var(--muted-3);">bereit</span>
+              </div>
+              <div class="truncate" style="margin-top: 0.25rem; font-size: 0.75rem; color: var(--muted-4);">kein Ticket erkennbar</div>
+              <div class="truncate" style="margin-top: 0.125rem; font-size: 11px; color: var(--muted-3);">Cloud Runner</div>
+            </li>
+          </ul>
+        </section>
+
+        <!-- Filter im Board -->
+        <div style="margin-bottom: 1rem;">
+          <div class="filter-bar">
+            <div class="filter-pills">
+              <button type="button" aria-pressed="true">Alle</button>
+              <button type="button" aria-pressed="false">Intern</button>
+              <button type="button" aria-pressed="false">Kunden</button>
+              <button type="button" aria-pressed="false">Backoffice</button>
+            </div>
+            <input type="search" class="search-input" placeholder="Alle Karten durchsuchen" aria-label="Alle Karten durchsuchen" readonly />
+          </div>
+        </div>
+
+        <!-- 4 Kanban-Spalten -->
+        <div class="kanban-board">
+          <!-- Spalte 1: Wartet auf dich -->
+          <section class="kanban-col hot">
+            <h3 class="kanban-col-head">Wartet auf dich <span class="tabular-nums">7</span></h3>
+
+            <div class="kachel">
+              <button type="button" class="kachel-clock" title="Verschieben" aria-label="Verschieben">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6.5" /><path d="M8 4.5V8l2.5 1.5" stroke-linecap="round" /></svg>
+              </button>
+              <button type="button" style="display: block; width: 100%; text-align: left;" onclick="openDetail(104)">
+                <div style="display: flex; align-items: center; gap: 0.375rem; margin-bottom: 0.25rem; font-size: 11px; color: var(--muted-3);">
+                  <span style="width: 0.5rem; height: 0.5rem; border-radius: 0.125rem; background: #5b4fe9;"></span>
+                  <span class="truncate">Agency Core</span>
+                  <span>· Intern</span>
+                  <span class="tabular-nums" style="margin-left: auto; margin-right: 1.5rem;">#104</span>
+                </div>
+                <div class="line-clamp-3" style="font-size: 0.875rem; font-weight: 500; line-height: 1.375;">Welchen Anbieter nehmen wir für den Newsletter-Versand?</div>
+                <p class="line-clamp-2" style="margin-top: 0.25rem; font-size: 0.75rem; color: var(--muted-3);">Anbieter A (9 €/Monat, EU) vs. Anbieter B vs. Self-Hosting.</p>
+                <div style="margin-top: 0.375rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.375rem;">
+                  <span class="pill-art"><span class="dot dot-sky"></span>Entscheiden</span>
+                  <span class="pill-prio hoch">▲ Hoch</span>
+                  <span class="pill-kanban">
+                    <svg width="8" height="8" viewBox="0 0 8 8" fill="#059669"><rect x="0" y="0" width="2" height="8" rx=".6" /><rect x="3" y="0" width="2" height="5.5" rx=".6" /><rect x="6" y="0" width="2" height="7" rx=".6" /></svg>
+                    Atlas · Wartet
+                  </span>
+                </div>
+                <div style="margin-top: 0.375rem; display: flex; align-items: center; gap: 0.375rem; font-size: 11px; color: var(--muted-3);">
+                  <span>Atlas</span>
+                  <span class="pill-gateway">Cloud</span>
+                </div>
+                <div style="margin-top: 0.25rem; font-size: 11px; color: var(--muted-3);">wartet seit 5 Std</div>
+              </button>
+            </div>
+
+            <div class="kachel">
+              <button type="button" class="kachel-clock" title="Verschieben" aria-label="Verschieben">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6.5" /><path d="M8 4.5V8l2.5 1.5" stroke-linecap="round" /></svg>
+              </button>
+              <button type="button" style="display: block; width: 100%; text-align: left;" onclick="openDetail(108)">
+                <div style="display: flex; align-items: center; gap: 0.375rem; margin-bottom: 0.25rem; font-size: 11px; color: var(--muted-3);">
+                  <span style="width: 0.5rem; height: 0.5rem; border-radius: 0.125rem; background: #0f9d8a;"></span>
+                  <span class="truncate">Nordlicht GmbH</span>
+                  <span>· Kunden</span>
+                  <span class="tabular-nums" style="margin-left: auto; margin-right: 1.5rem;">#108</span>
+                </div>
+                <div class="line-clamp-3" style="font-size: 0.875rem; font-weight: 500; line-height: 1.375;">Onboarding-E-Mail &amp; Angebotsseite für Nordlicht senden</div>
+                <div style="margin-top: 0.375rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.375rem;">
+                  <span class="pill-art"><span class="dot dot-emerald"></span>Freigeben</span>
+                  <span class="pill-prio hoch">▲ Sofort</span>
+                  <span class="pill-label">awaiting-go</span>
+                </div>
+                <div style="margin-top: 0.375rem; display: flex; align-items: center; gap: 0.375rem; font-size: 11px; color: var(--muted-3);">
+                  <span>Forge</span>
+                  <span class="pill-gateway">Local</span>
+                </div>
+                <div style="margin-top: 0.25rem; font-size: 11px; color: var(--muted-3);">wartet seit 2 Std · bis morgen</div>
+              </button>
+              <button type="button" class="kachel-cta" onclick="openDetail(108)">Freigeben</button>
+            </div>
+
+            <div class="kachel">
+              <button type="button" class="kachel-clock" title="Verschieben" aria-label="Verschieben">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6.5" /><path d="M8 4.5V8l2.5 1.5" stroke-linecap="round" /></svg>
+              </button>
+              <button type="button" style="display: block; width: 100%; text-align: left;" onclick="openDetail(112)">
+                <div style="display: flex; align-items: center; gap: 0.375rem; margin-bottom: 0.25rem; font-size: 11px; color: var(--muted-3);">
+                  <span style="width: 0.5rem; height: 0.5rem; border-radius: 0.125rem; background: #0f9d8a;"></span>
+                  <span class="truncate">Nordlicht GmbH</span>
+                  <span>· Kunden</span>
+                  <span class="tabular-nums" style="margin-left: auto; margin-right: 1.5rem;">#112</span>
+                </div>
+                <div class="line-clamp-3" style="font-size: 0.875rem; font-weight: 500; line-height: 1.375;">Rechnungs-PDF November &amp; Wochenbericht KW 49 prüfen</div>
+                <div style="margin-top: 0.375rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.375rem;">
+                  <span class="pill-art"><span class="dot dot-violet"></span>Ansehen</span>
+                </div>
+                <div style="margin-top: 0.375rem; display: flex; align-items: center; gap: 0.375rem; font-size: 11px; color: var(--muted-3);">
+                  <span style="font-weight: 600; color: var(--muted-1);">Review</span>
+                  <span>·</span>
+                  <span>Nova</span>
+                  <span class="pill-gateway">Cloud</span>
+                </div>
+                <div style="margin-top: 0.25rem; font-size: 11px; color: var(--red-ink); font-weight: 600;">wartet seit 1 Tag · seit gestern</div>
+              </button>
+              <button type="button" class="kachel-cta" onclick="openDetail(112)">Ansehen</button>
+            </div>
+
+            <div class="kachel">
+              <button type="button" class="kachel-clock" title="Verschieben" aria-label="Verschieben">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6.5" /><path d="M8 4.5V8l2.5 1.5" stroke-linecap="round" /></svg>
+              </button>
+              <button type="button" style="display: block; width: 100%; text-align: left;" onclick="openDetail(118)">
+                <div style="display: flex; align-items: center; gap: 0.375rem; margin-bottom: 0.25rem; font-size: 11px; color: var(--muted-3);">
+                  <span style="width: 0.5rem; height: 0.5rem; border-radius: 0.125rem; background: #0f9d8a;"></span>
+                  <span class="truncate">Nordlicht GmbH</span>
+                  <span>· Kunden</span>
+                  <span class="tabular-nums" style="margin-left: auto; margin-right: 1.5rem;">#118</span>
+                </div>
+                <div class="line-clamp-3" style="font-size: 0.875rem; font-weight: 500; line-height: 1.375;">Rechnung an Nordlicht: Zahlungsziel 14 oder 30 Tage?</div>
+                <div style="margin-top: 0.375rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.375rem;">
+                  <span class="pill-art"><span class="dot dot-sky"></span>Entscheiden</span>
+                </div>
+                <div style="margin-top: 0.375rem; display: flex; align-items: center; gap: 0.375rem; font-size: 11px; color: var(--muted-3);">
+                  <span>Echo</span>
+                  <span class="pill-gateway">Cloud</span>
+                </div>
+                <div style="margin-top: 0.25rem; font-size: 11px; color: var(--muted-3);">wartet seit 8 Std · heute fällig</div>
+              </button>
+            </div>
+
+            <div class="kachel">
+              <button type="button" class="kachel-clock" title="Verschieben" aria-label="Verschieben">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6.5" /><path d="M8 4.5V8l2.5 1.5" stroke-linecap="round" /></svg>
+              </button>
+              <button type="button" style="display: block; width: 100%; text-align: left;" onclick="openDetail(145)">
+                <div style="display: flex; align-items: center; gap: 0.375rem; margin-bottom: 0.25rem; font-size: 11px; color: var(--muted-3);">
+                  <span style="width: 0.5rem; height: 0.5rem; border-radius: 0.125rem; background: #5b4fe9;"></span>
+                  <span class="truncate">Agency Core</span>
+                  <span>· Intern</span>
+                  <span class="tabular-nums" style="margin-left: auto; margin-right: 1.5rem;">#145</span>
+                </div>
+                <div class="line-clamp-3" style="font-size: 0.875rem; font-weight: 500; line-height: 1.375;">YouTube-Video „AI-Native Agency Demo“ veröffentlichen?</div>
+                <div style="margin-top: 0.375rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.375rem;">
+                  <span class="pill-art"><span class="dot dot-emerald"></span>Freigeben</span>
+                  <span class="pill-prio hoch">▲ Hoch</span>
+                  <span class="pill-label">youtube</span>
+                </div>
+                <div style="margin-top: 0.375rem; display: flex; align-items: center; gap: 0.375rem; font-size: 11px; color: var(--muted-3);">
+                  <span>Spark</span>
+                  <span class="pill-gateway">Local</span>
+                </div>
+                <div style="margin-top: 0.25rem; font-size: 11px; color: var(--muted-3);">wartet seit 3 Std · bis Mo 14. Dez</div>
+              </button>
+              <button type="button" class="kachel-cta" onclick="openDetail(145)">Freigeben</button>
+            </div>
+
+            <div class="kachel">
+              <button type="button" class="kachel-clock" title="Verschieben" aria-label="Verschieben">
+                <svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><circle cx="8" cy="8" r="6.5" /><path d="M8 4.5V8l2.5 1.5" stroke-linecap="round" /></svg>
+              </button>
+              <button type="button" style="display: block; width: 100%; text-align: left;" onclick="openDetail(115)">
+                <div style="display: flex; align-items: center; gap: 0.375rem; margin-bottom: 0.25rem; font-size: 11px; color: var(--muted-3);">
+                  <span style="width: 0.5rem; height: 0.5rem; border-radius: 0.125rem; background: #e07a2e;"></span>
+                  <span class="truncate">Backoffice</span>
+                  <span>· Backoffice</span>
+                  <span class="tabular-nums" style="margin-left: auto; margin-right: 1.5rem;">#115</span>
+                </div>
+                <div class="line-clamp-3" style="font-size: 0.875rem; font-weight: 500; line-height: 1.375;">Reisekostenabrechnung Q4 vervollständigen</div>
+                <div style="margin-top: 0.375rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.25rem 0.375rem;">
+                  <span class="pill-art"><span class="dot dot-rose"></span>Blockiert</span>
+                </div>
+                <div style="margin-top: 0.375rem; font-size: 11px; color: var(--muted-3);">Ohne Agent · wartet seit 2 Tagen</div>
+              </button>
+            </div>
+
+            <div class="kachel dim">
+              <button type="button" style="display: block; width: 100%; text-align: left;" onclick="openDetail(121)">
+                <div style="display: flex; align-items: center; gap: 0.375rem; margin-bottom: 0.25rem; font-size: 11px; color: var(--muted-3);">
+                  <span style="width: 0.5rem; height: 0.5rem; border-radius: 0.125rem; background: #5b4fe9;"></span>
+                  <span class="truncate">Agency Core</span>
+                  <span>· Intern</span>
+                  <span class="tabular-nums" style="margin-left: auto;">#121</span>
+                </div>
+                <div class="line-clamp-3" style="font-size: 0.875rem; font-weight: 500; line-height: 1.375;">Entwurf für das neue Marken-Icon ansehen</div>
+                <div style="margin-top: 0.25rem; font-size: 11px; font-weight: 600; color: var(--muted-3);">Verschoben auf morgen 09:00</div>
+              </button>
+            </div>
+          </section>
+
+          <!-- Spalte 2: Neu -->
+          <section class="kanban-col">
+            <h3 class="kanban-col-head">Neu <span class="tabular-nums">2</span></h3>
+
+            <div class="kachel">
+              <button type="button" style="display: block; width: 100%; text-align: left;" onclick="openDetail(124)">
+                <div style="display: flex; align-items: center; gap: 0.375rem; margin-bottom: 0.25rem; font-size: 11px; color: var(--muted-3);">
+                  <span style="width: 0.5rem; height: 0.5rem; border-radius: 0.125rem; background: #5b4fe9;"></span>
+                  <span class="truncate">Agency Core</span>
+                  <span>· Intern</span>
+                  <span class="tabular-nums" style="margin-left: auto;">#124</span>
+                </div>
+                <div class="line-clamp-3" style="font-size: 0.875rem; font-weight: 500; line-height: 1.375;">Themenideen für den Produkt-Blog im Januar sammeln</div>
+                <div style="margin-top: 0.375rem; display: flex; flex-wrap: wrap; gap: 0.25rem;">
+                  <span class="pill-prio niedrig">▼ Niedrig</span>
+                  <span class="pill-label">idea</span>
+                  <span class="pill-label">needs-triage</span>
+                </div>
+                <div style="margin-top: 0.375rem; font-size: 11px; color: var(--muted-3);">Ohne Agent</div>
+              </button>
+            </div>
+
+            <div class="kachel">
+              <button type="button" style="display: block; width: 100%; text-align: left;" onclick="openDetail(127)">
+                <div style="display: flex; align-items: center; gap: 0.375rem; margin-bottom: 0.25rem; font-size: 11px; color: var(--muted-3);">
+                  <span style="width: 0.5rem; height: 0.5rem; border-radius: 0.125rem; background: #0f9d8a;"></span>
+                  <span class="truncate">Nordlicht GmbH</span>
+                  <span>· Kunden</span>
+                  <span class="tabular-nums" style="margin-left: auto;">#127</span>
+                </div>
+                <div class="line-clamp-3" style="font-size: 0.875rem; font-weight: 500; line-height: 1.375;">LinkedIn-Beitrag zu Referenzprojekt entwerfen</div>
+                <div style="margin-top: 0.375rem; display: flex; align-items: center; gap: 0.375rem; font-size: 11px; color: var(--muted-3);">
+                  <span style="font-weight: 600; color: var(--muted-1);">Startfreigabe</span>
+                  <span>·</span>
+                  <span>Spark</span>
+                  <span class="pill-gateway">Local</span>
+                </div>
+              </button>
+            </div>
+          </section>
+
+          <!-- Spalte 3: In Arbeit -->
+          <section class="kanban-col">
+            <h3 class="kanban-col-head">In Arbeit <span class="tabular-nums">3</span></h3>
+
+            <div class="kachel">
+              <button type="button" style="display: block; width: 100%; text-align: left;" onclick="openDetail(130)">
+                <div style="display: flex; align-items: center; gap: 0.375rem; margin-bottom: 0.25rem; font-size: 11px; color: var(--muted-3);">
+                  <span style="width: 0.5rem; height: 0.5rem; border-radius: 0.125rem; background: #5b4fe9;"></span>
+                  <span class="truncate">Agency Core</span>
+                  <span>· Intern</span>
+                  <span class="tabular-nums" style="margin-left: auto;">#130</span>
+                </div>
+                <div class="line-clamp-3" style="font-size: 0.875rem; font-weight: 500; line-height: 1.375;">Webhook-Integration an das Kundenportal anschließen</div>
+                <div style="margin-top: 0.375rem; display: flex; align-items: center; gap: 0.375rem; font-size: 11px; color: var(--muted-3);">
+                  <span>Forge</span>
+                  <span class="pill-gateway">Local</span>
+                </div>
+                <div style="margin-top: 0.25rem; font-size: 11px; color: var(--muted-3);">geändert vor 1 Std</div>
+              </button>
+            </div>
+
+            <div class="kachel">
+              <button type="button" style="display: block; width: 100%; text-align: left;" onclick="openDetail(134)">
+                <div style="display: flex; align-items: center; gap: 0.375rem; margin-bottom: 0.25rem; font-size: 11px; color: var(--muted-3);">
+                  <span style="width: 0.5rem; height: 0.5rem; border-radius: 0.125rem; background: #0f9d8a;"></span>
+                  <span class="truncate">Nordlicht GmbH</span>
+                  <span>· Kunden</span>
+                  <span class="tabular-nums" style="margin-left: auto;">#134</span>
+                </div>
+                <div class="line-clamp-3" style="font-size: 0.875rem; font-weight: 500; line-height: 1.375;">Kontaktformular gegen Spam absichern</div>
+                <div style="margin-top: 0.375rem; display: flex; align-items: center; gap: 0.375rem; font-size: 11px; color: var(--muted-3);">
+                  <span>Relay</span>
+                  <span class="pill-gateway">Local</span>
+                </div>
+                <div style="margin-top: 0.25rem; font-size: 11px; color: var(--muted-3);">geändert vor 9 Std</div>
+              </button>
+            </div>
+
+            <div class="kachel">
+              <button type="button" style="display: block; width: 100%; text-align: left;" onclick="openDetail(131)">
+                <div style="display: flex; align-items: center; gap: 0.375rem; margin-bottom: 0.25rem; font-size: 11px; color: var(--muted-3);">
+                  <span style="width: 0.5rem; height: 0.5rem; border-radius: 0.125rem; background: #e07a2e;"></span>
+                  <span class="truncate">Backoffice</span>
+                  <span>· Backoffice</span>
+                  <span class="tabular-nums" style="margin-left: auto;">#131</span>
+                </div>
+                <div class="line-clamp-3" style="font-size: 0.875rem; font-weight: 500; line-height: 1.375;">Team-Offsite Q1: Angebote für Tagungshotels vergleichen</div>
+                <div style="margin-top: 0.375rem; font-size: 11px; color: var(--muted-3);">Alex</div>
+                <div style="margin-top: 0.25rem; font-size: 11px; color: var(--muted-3);">geändert vor 4 Std · in 6 Tagen</div>
+              </button>
+            </div>
+          </section>
+
+          <!-- Spalte 4: Fertig -->
+          <section class="kanban-col">
+            <h3 class="kanban-col-head">Fertig <span class="tabular-nums">2</span></h3>
+
+            <div class="kachel">
+              <button type="button" style="display: block; width: 100%; text-align: left;" onclick="openDetail(138)">
+                <div style="display: flex; align-items: center; gap: 0.375rem; margin-bottom: 0.25rem; font-size: 11px; color: var(--muted-3);">
+                  <span style="width: 0.5rem; height: 0.5rem; border-radius: 0.125rem; background: #5b4fe9;"></span>
+                  <span class="truncate">Agency Core</span>
+                  <span>· Intern</span>
+                  <span class="tabular-nums" style="margin-left: auto;">#138</span>
+                </div>
+                <div class="line-clamp-3" style="font-size: 0.875rem; font-weight: 500; line-height: 1.375;">Staging-Backup für Dezember verifizieren</div>
+                <div style="margin-top: 0.375rem; display: flex; align-items: center; gap: 0.375rem; font-size: 11px; color: var(--muted-3);">
+                  <span>Atlas</span>
+                  <span class="pill-gateway">Cloud</span>
+                </div>
+              </button>
+            </div>
+
+            <div class="kachel">
+              <button type="button" style="display: block; width: 100%; text-align: left;" onclick="openDetail(140)">
+                <div style="display: block; margin-bottom: 0.25rem;">
+                  <div style="display: flex; align-items: center; gap: 0.375rem; font-size: 11px; color: var(--muted-3);">
+                    <span style="width: 0.5rem; height: 0.5rem; border-radius: 0.125rem; background: #0f9d8a;"></span>
+                    <span class="truncate">Nordlicht GmbH</span>
+                    <span>· Kunden</span>
+                    <span class="tabular-nums" style="margin-left: auto;">#140</span>
+                  </div>
+                </div>
+                <div class="line-clamp-3" style="font-size: 0.875rem; font-weight: 500; line-height: 1.375;">Nordlicht: Datenschutzerklärung aktualisieren</div>
+                <div style="margin-top: 0.375rem; display: flex; align-items: center; gap: 0.375rem; font-size: 11px; color: var(--muted-3);">
+                  <span>Nova</span>
+                  <span class="pill-gateway">Cloud</span>
+                </div>
+              </button>
+            </div>
+          </section>
+        </div>
+      </main>
+    </div>
+
+    <!-- Floating Action Button "+" -->
+    <button type="button" class="fab" aria-label="Erfassen" title="Neue Aufgabe erfassen (Mockup)">+</button>
+
+    <!-- ===================== KARTENDETAIL SHEET (FROZEN MOCKUP) ===================== -->
+    <div id="detail-modal" class="sheet-backdrop hidden" role="dialog" aria-modal="true" aria-label="Karte" onclick="if (event.target === this) closeDetail()">
+      <div class="sheet-panel">
+        <button type="button" class="sheet-close" aria-label="Schließen" onclick="closeDetail()">✕</button>
+        <div id="detail-content" class="sheet-scroll"></div>
+        <div id="detail-footer" class="sheet-footer"></div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const MOCK_DETAILS = {
+      104: {
+        id: 104,
+        art: "entscheidung",
+        artLabel: "Entscheiden",
+        dotClass: "dot-sky",
+        status: "Wartet auf Mensch",
+        prio: "Hoch",
+        projekt: "Agency Core",
+        projektColor: "#5b4fe9",
+        bereich: "Intern",
+        agent: "Atlas",
+        gateway: "Cloud",
+        wartetSeit: "5 Std",
+        labels: ["agency", "blocked-on-human"],
+        subject: "Welchen Anbieter nehmen wir für den Newsletter-Versand?",
+        frage: "Welchen Anbieter nehmen wir für den Newsletter-Versand?",
+        optionen: [
+          { label: "Anbieter A: 9 € im Monat, Server in der EU", empfohlen: true },
+          { label: "Anbieter B: kostenlos bis 300 Kontakte", empfohlen: false },
+          { label: "Selbst hosten auf dem VPS", empfohlen: false }
+        ],
+        description: "Der Newsletter soll ab Januar monatlich an rund 400 Kontakte gehen.\n\nDrei Anbieter sind geprüft, die Recherche hängt als Notiz am Ticket.",
+        felder: {
+          "Ausführungsweg": "atlas@cloud",
+          "Grund": "Entscheidung über Anbieter fehlt"
+        },
+        verlauf: [
+          { autor: "Atlas", zeit: "vor 5 Std", text: "Recherche abgeschlossen. Ohne Entscheidung kann ich das Konto nicht anlegen." },
+          { autor: "Atlas", zeit: "gestern", text: "Ich vergleiche drei Anbieter nach Preis, Serverstandort und Importweg." }
+        ],
+        footerPrimary: "Entscheiden: Anbieter A",
+        footerSecondary: "Rückmeldung"
+      },
+      108: {
+        id: 108,
+        art: "freigabe",
+        artLabel: "Freigeben",
+        dotClass: "dot-emerald",
+        status: "Wartet auf Mensch",
+        prio: "Sofort",
+        projekt: "Nordlicht GmbH",
+        projektColor: "#0f9d8a",
+        bereich: "Kunden",
+        agent: "Forge",
+        gateway: "Local",
+        wartetSeit: "2 Std · bis morgen",
+        labels: ["awaiting-go"],
+        subject: "Onboarding-E-Mail & Angebotsseite für Nordlicht senden",
+        frage: "Die neue Angebotsseite auf die Live-Domain stellen und Onboarding-Mail verschicken.",
+        schritt: {
+          wirkung: "Die Seite /angebot ist danach öffentlich erreichbar und die Begrüßungsmail geht an kontakt@nordlicht.example.",
+          pruefweg: "Seite im Browser öffnen, Formular einmal absenden, Textentwurf gegenlesen.",
+          rueckweg: "Vorherige Fassung mit einem Klick wiederherstellen (Rollback im Hosting)."
+        },
+        ergebnis: "**E-Mail-Entwurf (Vorschau)**\n\nHallo Frau Lindner,\nwillkommen bei Open Agency! Ihre neue Angebotsseite unter `/angebot` ist ab sofort bereit zur Abnahme.\n\nViele Grüße\nAlex & Team",
+        description: "Die Angebotsseite ist fertig gebaut und in der Vorschau geprüft. Es fehlt nur das Veröffentlichen.",
+        felder: {
+          "Ausführungsweg": "forge@local",
+          "Branch": "feature/angebotsseite",
+          "PR": "https://github.example/pull/12"
+        },
+        verlauf: [
+          { autor: "Forge", zeit: "vor 2 Std", text: "Vorschau steht. Für das Veröffentlichen brauche ich dein go." }
+        ],
+        footerPrimary: "Freigeben · go",
+        footerSecondary: "Änderung anfordern"
+      },
+      112: {
+        id: 112,
+        art: "ergebnis",
+        artLabel: "Ansehen",
+        dotClass: "dot-violet",
+        status: "Review",
+        prio: null,
+        projekt: "Nordlicht GmbH",
+        projektColor: "#0f9d8a",
+        bereich: "Kunden",
+        agent: "Nova",
+        gateway: "Cloud",
+        wartetSeit: "1 Tag · seit gestern",
+        labels: ["review"],
+        subject: "Rechnungs-PDF November & Wochenbericht KW 49 prüfen",
+        frage: "Der Wochenbericht KW 49 und der PDF-Rechnungsentwurf liegen zum Ansehen bereit.",
+        anhaenge: [
+          { name: "rechnung-nordlicht-2026-11.pdf", typ: "PDF", groesse: "312 KB" },
+          { name: "wochenbericht-kw49.png", typ: "Bild", groesse: "48 KB" }
+        ],
+        ergebnis: "**Wochenbericht KW 49**\n\n- 14 Tickets fertig, davon 9 Intern und 5 Kunden\n- 3 Entscheidungen offen\n- Rechnungsentwurf Nordlicht: 2.450 € netto, Zahlungsziel 14 Tage",
+        description: "Zusammenfassung der Woche inklusive vorbereiteter Monatsrechnung als PDF-Anhang.",
+        felder: {
+          "Ausführungsweg": "atlas@cloud"
+        },
+        verlauf: [
+          { autor: "Nova", zeit: "vor 1 Tag", text: "Bericht und PDF-Entwurf sind fertig und hängen am Ticket." }
+        ],
+        footerPrimary: "Freigeben",
+        footerSecondary: "Änderung anfordern"
+      },
+      118: {
+        id: 118,
+        art: "entscheidung",
+        artLabel: "Entscheiden",
+        dotClass: "dot-sky",
+        status: "Wartet auf Mensch",
+        prio: null,
+        projekt: "Nordlicht GmbH",
+        projektColor: "#0f9d8a",
+        bereich: "Kunden",
+        agent: "Echo",
+        gateway: "Cloud",
+        wartetSeit: "8 Std · heute fällig",
+        labels: [],
+        subject: "Rechnung an Nordlicht: Zahlungsziel 14 oder 30 Tage?",
+        frage: "Welches Zahlungsziel steht auf der Rechnung an Nordlicht?",
+        optionen: [
+          { label: "14 Tage", empfohlen: true },
+          { label: "30 Tage", empfohlen: false }
+        ],
+        description: "Die Rechnung für November ist vorbereitet. Offen ist nur das Zahlungsziel.",
+        felder: { "Ausführungsweg": "atlas@cloud" },
+        verlauf: [{ autor: "Echo", zeit: "vor 8 Std", text: "Rechnung liegt als Entwurf bereit." }],
+        footerPrimary: "Entscheiden: 14 Tage",
+        footerSecondary: "Rückmeldung"
+      },
+      121: {
+        id: 121,
+        art: "ergebnis",
+        artLabel: "Ansehen",
+        dotClass: "dot-violet",
+        status: "Review",
+        prio: null,
+        projekt: "Agency Core",
+        projektColor: "#5b4fe9",
+        bereich: "Intern",
+        agent: "Pulse",
+        gateway: "Local",
+        wartetSeit: "4 Std · bis morgen",
+        labels: [],
+        subject: "Entwurf für das neue Marken-Icon ansehen",
+        frage: "Drei Icon-Varianten liegen zur Ansicht bereit.",
+        anhaenge: [
+          { name: "icon-variante-2.png", typ: "Bild", groesse: "48 KB" },
+          { name: "icon-uebersicht.pdf", typ: "PDF", groesse: "312 KB" },
+          { name: "icon-animation.mp4", typ: "Video", groesse: "2,4 MB" }
+        ],
+        ergebnis: "Drei Entwürfe liegen im Ordner `entwuerfe/logo`. Variante 2 passt am besten zur Schrift der Website.",
+        description: "Drei Varianten des Icons als SVG, jeweils für hellen und dunklen Hintergrund.",
+        felder: { "Ausführungsweg": "pulse@local", "Uhrzeit": "09:00", "Dauer (Min)": "30" },
+        verlauf: [{ autor: "Pulse", zeit: "vor 4 Std", text: "Entwürfe sind fertig." }],
+        footerPrimary: "Freigeben",
+        footerSecondary: "Änderung anfordern"
+      },
+      145: {
+        id: 145,
+        art: "freigabe",
+        artLabel: "Freigeben",
+        dotClass: "dot-emerald",
+        status: "Wartet auf Mensch",
+        prio: "Hoch",
+        projekt: "Agency Core",
+        projektColor: "#5b4fe9",
+        bereich: "Intern",
+        agent: "Spark",
+        gateway: "Local",
+        wartetSeit: "3 Std · bis Mo 14. Dez",
+        labels: ["youtube", "awaiting-go"],
+        subject: "YouTube-Video „AI-Native Agency Demo“ veröffentlichen?",
+        frage: "Thumbnail, Titel und Beschreibung prüfen und Veröffentlichung auf YouTube freigeben.",
+        schritt: {
+          wirkung: "Stellt das Video auf ‚Öffentlich‘ und postet den angepinnten Kommentar.",
+          pruefweg: "Vorschau-Video im Anhang ansehen und Titel/Tags kontrollieren.",
+          rueckweg: "Video jederzeit wieder auf ‚Nicht gelistet‘ setzen."
+        },
+        anhaenge: [
+          { name: "ai-native-agency-demo-final.mp4", typ: "Video", groesse: "18,4 MB" },
+          { name: "thumbnail-v2.png", typ: "Bild", groesse: "420 KB" }
+        ],
+        description: "Cut, Untertitel und Thumbnail wurden nach dem Brand-Skill erstellt.",
+        felder: { "Ausführungsweg": "spark@local", "Kanal": "@open-agency" },
+        verlauf: [{ autor: "Spark", zeit: "vor 3 Std", text: "Video gerendert, wartet auf Freigabe." }],
+        footerPrimary: "Freigeben · go",
+        footerSecondary: "Änderung anfordern"
+      },
+      115: {
+        id: 115,
+        art: "blockiert",
+        artLabel: "Blockiert",
+        dotClass: "dot-rose",
+        status: "Wartet auf Mensch",
+        prio: null,
+        projekt: "Backoffice",
+        projektColor: "#e07a2e",
+        bereich: "Backoffice",
+        agent: "Ohne Agent",
+        gateway: null,
+        wartetSeit: "2 Tagen · bis Di 15. Dez",
+        labels: [],
+        subject: "Reisekostenabrechnung Q4 vervollständigen",
+        frage: "Es fehlen zwei Reisebelege aus dem November-Workshop zur Freigabe.",
+        description: "Für den Quartalsabschluss fehlen noch die Bahn- und Hotelbelege aus November.",
+        felder: { "Grund": "Zwei PDF-Belege fehlen" },
+        verlauf: [{ autor: "Echo", zeit: "vor 2 Tagen", text: "Kreditkartenumsätze sind abgeglichen. Es fehlen noch zwei Hotelbelege." }],
+        footerPrimary: "Rückmeldung schreiben",
+        footerSecondary: null
+      },
+      124: {
+        id: 124,
+        art: "ergebnis",
+        artLabel: "Neu",
+        dotClass: "dot-sky",
+        status: "Neu",
+        prio: "Niedrig",
+        projekt: "Agency Core",
+        projektColor: "#5b4fe9",
+        bereich: "Intern",
+        agent: "Ohne Agent",
+        gateway: null,
+        wartetSeit: "vor 3 Std aktualisiert",
+        labels: ["idea", "needs-triage"],
+        subject: "Themenideen für den Produkt-Blog im Januar sammeln",
+        frage: null,
+        description: "Fünf Themen, die zu den Fragen der letzten Kundengespräche passen.",
+        felder: {},
+        verlauf: [],
+        footerPrimary: "Schließen",
+        footerSecondary: null
+      },
+      127: {
+        id: 127,
+        art: "freigabe",
+        artLabel: "Startfreigabe",
+        dotClass: "dot-emerald",
+        status: "Startfreigabe",
+        prio: null,
+        projekt: "Nordlicht GmbH",
+        projektColor: "#0f9d8a",
+        bereich: "Kunden",
+        agent: "Spark",
+        gateway: "Local",
+        wartetSeit: "vor 6 Std aktualisiert",
+        labels: [],
+        subject: "LinkedIn-Beitrag zu Referenzprojekt entwerfen",
+        frage: null,
+        description: "Beitrag mit Vorher-Nachher-Vergleich und kurzem Kunden-Zitat vorbereiten.",
+        felder: { "Ausführungsweg": "spark@local" },
+        verlauf: [],
+        footerPrimary: "Schließen",
+        footerSecondary: null
+      },
+      130: {
+        id: 130,
+        art: "ergebnis",
+        artLabel: "In Arbeit",
+        dotClass: "dot-emerald",
+        status: "In Arbeit",
+        prio: null,
+        projekt: "Agency Core",
+        projektColor: "#5b4fe9",
+        bereich: "Intern",
+        agent: "Forge",
+        gateway: "Local",
+        wartetSeit: "geändert vor 1 Std",
+        labels: [],
+        subject: "Webhook-Integration an das Kundenportal anschließen",
+        frage: null,
+        description: "Die Webhook-Pipeline synchronisiert neue Review-Karten direkt über die REST-API.",
+        felder: { "Ausführungsweg": "forge@local", "Branch": "feature/webhook-sync" },
+        verlauf: [{ autor: "Forge", zeit: "vor 1 Std", text: "Endpunkte stehen, Payload-Validierung folgt." }],
+        footerPrimary: "Schließen",
+        footerSecondary: null
+      },
+      131: {
+        id: 131,
+        art: "ergebnis",
+        artLabel: "In Arbeit",
+        dotClass: "dot-amber",
+        status: "In Arbeit",
+        prio: null,
+        projekt: "Backoffice",
+        projektColor: "#e07a2e",
+        bereich: "Backoffice",
+        agent: "Alex",
+        gateway: null,
+        wartetSeit: "geändert vor 4 Std",
+        labels: [],
+        subject: "Team-Offsite Q1: Angebote für Tagungshotels vergleichen",
+        frage: null,
+        description: "Drei Tagungsorte liegen als Angebot vor. Vergleich nach Preis, Bahn-Anbindung und Terminen.",
+        felder: {},
+        verlauf: [],
+        footerPrimary: "Schließen",
+        footerSecondary: null
+      },
+      134: {
+        id: 134,
+        art: "ergebnis",
+        artLabel: "In Arbeit",
+        dotClass: "dot-emerald",
+        status: "In Arbeit",
+        prio: null,
+        projekt: "Nordlicht GmbH",
+        projektColor: "#0f9d8a",
+        bereich: "Kunden",
+        agent: "Relay",
+        gateway: "Local",
+        wartetSeit: "geändert vor 9 Std",
+        labels: [],
+        subject: "Kontaktformular gegen Spam absichern",
+        frage: null,
+        description: "Honeypot-Feld und Zeitprüfung einbauen, danach eine Woche beobachten.",
+        felder: { "Ausführungsweg": "relay@local" },
+        verlauf: [],
+        footerPrimary: "Schließen",
+        footerSecondary: null
+      },
+      138: {
+        id: 138,
+        art: "ergebnis",
+        artLabel: "Fertig",
+        dotClass: "dot-emerald",
+        status: "Fertig",
+        prio: null,
+        projekt: "Agency Core",
+        projektColor: "#5b4fe9",
+        bereich: "Intern",
+        agent: "Atlas",
+        gateway: "Cloud",
+        wartetSeit: "heute 08:12",
+        labels: [],
+        subject: "Staging-Backup für Dezember verifizieren",
+        frage: null,
+        ergebnis: "Rückspielung hat 11 Minuten gedauert, alle Stichproben stimmen.",
+        description: "Rückspielung des letzten Backups auf einer Testinstanz.",
+        felder: { "Ausführungsweg": "atlas@cloud" },
+        verlauf: [],
+        footerPrimary: "Schließen",
+        footerSecondary: null
+      },
+      140: {
+        id: 140,
+        art: "ergebnis",
+        artLabel: "Fertig",
+        dotClass: "dot-emerald",
+        status: "Fertig",
+        prio: null,
+        projekt: "Nordlicht GmbH",
+        projektColor: "#0f9d8a",
+        bereich: "Kunden",
+        agent: "Nova",
+        gateway: "Cloud",
+        wartetSeit: "gestern 21:40",
+        labels: [],
+        subject: "Nordlicht: Datenschutzerklärung aktualisieren",
+        frage: null,
+        ergebnis: "Datenschutzerklärung ist aktualisiert und veröffentlicht.",
+        description: "Neue Auftragsverarbeiter und Cookie-Hinweise ergänzen.",
+        felder: { "Ausführungsweg": "atlas@cloud" },
+        verlauf: [],
+        footerPrimary: "Schließen",
+        footerSecondary: null
+      },
+      142: {
+        id: 142,
+        art: "blockiert",
+        artLabel: "Blockiert",
+        dotClass: "dot-rose",
+        status: "Test fehlgeschlagen",
+        prio: "Hoch",
+        projekt: "Agency Core",
+        projektColor: "#5b4fe9",
+        bereich: "Intern",
+        agent: "Pulse",
+        gateway: "Local",
+        wartetSeit: "3 Std",
+        labels: [],
+        subject: "Nächtlicher Prüflauf für den CSV-Import",
+        frage: "Der Prüflauf brach beim Formular-Test mit Status 500 ab.",
+        description: "Nächtlicher Prüflauf für den CSV-Import auf der Testinstanz.",
+        felder: { "Ausführungsweg": "pulse@local", "Grund": "Endpunkt /import antwortet mit 500" },
+        verlauf: [{ autor: "Pulse", zeit: "vor 3 Std", text: "Prüflauf beim Endpunkt /import mit Status 500 abgebrochen." }],
+        footerPrimary: "Rückmeldung schreiben",
+        footerSecondary: null
+      },
+      148: {
+        id: 148,
+        art: "ergebnis",
+        artLabel: "Ansehen",
+        dotClass: "dot-violet",
+        status: "Review",
+        prio: null,
+        projekt: "Agency Core",
+        projektColor: "#5b4fe9",
+        bereich: "Intern",
+        agent: "Pulse",
+        gateway: "Local",
+        wartetSeit: "6 Std · bis morgen",
+        labels: ["pitch", "review"],
+        subject: "Pitch-Deck „AI-Native Agency“ ansehen",
+        frage: "12 Folien als PDF exportiert – Ton und Aufbau bitte kurz gegenprüfen.",
+        anhaenge: [
+          { name: "ai-native-agency-pitch-v2.pdf", typ: "PDF", groesse: "1,8 MB" }
+        ],
+        ergebnis: "Alle 12 Folien folgen dem neuen Agency-Konzept: Ticket -> Agent-Skill -> Template-Review -> Feedback-Loop.",
+        description: "Erste Fassung des Pitch-Decks für Open-Source-Release und Kundenpräsentation.",
+        felder: { "Ausführungsweg": "pulse@local" },
+        verlauf: [{ autor: "Pulse", zeit: "vor 6 Std", text: "PDF exportiert und ans Ticket gehängt." }],
+        footerPrimary: "Freigeben",
+        footerSecondary: "Änderung anfordern"
+      }
+    };
+
+    function switchView(view) {
+      const heute = document.getElementById("view-heute");
+      const board = document.getElementById("view-board");
+      const navHeute = document.getElementById("nav-heute");
+      const navBoard = document.getElementById("nav-board");
+
+      if (view === "board") {
+        heute.classList.add("hidden");
+        board.classList.remove("hidden");
+        navHeute.removeAttribute("aria-current");
+        navBoard.setAttribute("aria-current", "page");
+      } else {
+        board.classList.add("hidden");
+        heute.classList.remove("hidden");
+        navBoard.removeAttribute("aria-current");
+        navHeute.setAttribute("aria-current", "page");
+      }
+      window.scrollTo({ top: 0, behavior: "instant" });
+    }
+
+    function toggleMorgen() {
+      const body = document.getElementById("morgen-body");
+      const btn = document.getElementById("morgen-btn");
+      const caret = document.getElementById("morgen-caret");
+      const isHidden = body.classList.toggle("hidden");
+      btn.setAttribute("aria-expanded", String(!isHidden));
+      caret.textContent = isHidden ? "Aufklappen ▾" : "Einklappen ▴";
+    }
+
+    function filterBereich(name) {
+      document.querySelectorAll('#view-heute .filter-pills button').forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn.dataset.bereich === name ? 'true' : 'false');
+      });
+    }
+
+    function filterGateway(el) {
+      el.parentElement.querySelectorAll('button').forEach((btn) => {
+        btn.setAttribute('aria-pressed', btn === el ? 'true' : 'false');
+      });
+    }
+
+    function openDetail(id) {
+      const d = MOCK_DETAILS[id] || MOCK_DETAILS[104];
+      const content = document.getElementById("detail-content");
+      const footer = document.getElementById("detail-footer");
+
+      const badges = [
+        `<span class="pill-art"><span class="dot ${d.dotClass}"></span>${d.artLabel}</span>`,
+        `<span style="border-radius: 9999px; border: 1px solid var(--border); background: #fff; padding: 0.125rem 0.5rem; font-size: 11px; font-weight: 600; color: var(--muted-1);">${d.status}</span>`,
+        d.prio ? `<span class="pill-prio hoch">▲ ${d.prio}</span>` : "",
+        `<span style="display: inline-flex; align-items: center; gap: 0.375rem; font-weight: 500;"><span style="width: 0.5rem; height: 0.5rem; border-radius: 0.125rem; background: ${d.projektColor};"></span>${d.projekt}</span>`,
+        `<span style="color: var(--muted-3);">· ${d.bereich}</span>`
+      ].filter(Boolean).join("");
+
+      const meta = [
+        `#${d.id} · ${d.agent}`,
+        d.gateway ? `<span class="pill-gateway">${d.gateway}</span>` : "",
+        `· wartet seit ${d.wartetSeit}`,
+        ...d.labels.map((l) => `<span class="pill-label">${l}</span>`)
+      ].filter(Boolean).join(" ");
+
+      const schrittHtml = d.schritt ? `
+        <dl class="detail-hint" style="margin-top: 1rem; display: grid; gap: 0.5rem;">
+          <div>
+            <dt style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.6;">Schritt</dt>
+            <dd style="font-weight: 500;">${d.schritt.wirkung}</dd>
+          </div>
+          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 0.5rem;">
+            <div>
+              <dt style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.6;">Prüfweg</dt>
+              <dd>${d.schritt.pruefweg}</dd>
+            </div>
+            <div>
+              <dt style="font-size: 11px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.06em; opacity: 0.6;">Rückweg</dt>
+              <dd>${d.schritt.rueckweg}</dd>
+            </div>
+          </div>
+        </dl>` : "";
+
+      const optHtml = d.optionen ? `
+        <div style="margin-top: 1rem; display: grid; gap: 0.5rem;">
+          ${d.optionen.map((o) => `
+            <div class="option-card ${o.empfohlen ? 'recommended' : ''}">
+              <span class="option-radio"></span>
+              <span style="flex: 1; font-weight: 600;">${o.label}</span>
+              ${o.empfohlen ? '<span style="border-radius: 9999px; background: var(--amber-bg); padding: 0.125rem 0.5rem; font-size: 11px; font-weight: 700; color: var(--amber-ink);">Empfehlung</span>' : ''}
+            </div>
+          `).join("")}
+        </div>` : "";
+
+      const anhangHtml = d.anhaenge ? `
+        <section style="margin-top: 1.25rem;">
+          <h3 class="group-heading">Anhänge (${d.anhaenge.length})</h3>
+          <div style="display: grid; gap: 0.5rem;">
+            ${d.anhaenge.map((a) => `
+              <div class="detail-box" style="display: flex; align-items: center; gap: 0.75rem;">
+                <span style="border-radius: 0.5rem; background: var(--pill); padding: 0.25rem 0.5rem; font-size: 11px; font-weight: 700;">${a.typ}</span>
+                <span class="truncate" style="flex: 1; font-weight: 500;">${a.name}</span>
+                <span class="tabular-nums" style="font-size: 0.75rem; color: var(--muted-3);">${a.groesse}</span>
+              </div>
+            `).join("")}
+          </div>
+        </section>` : "";
+
+      const ergebnisHtml = d.ergebnis ? `
+        <section style="margin-top: 1.25rem;">
+          <h3 class="group-heading">Ergebnis</h3>
+          <div class="detail-box" style="white-space: pre-line; font-size: 0.875rem;">${d.ergebnis}</div>
+        </section>` : "";
+
+      const felderEntries = Object.entries(d.felder || {});
+      const felderHtml = felderEntries.length ? `
+        <section style="margin-top: 1.25rem;">
+          <h3 class="group-heading">Angaben</h3>
+          <dl class="detail-box" style="display: grid; grid-template-columns: auto 1fr; gap: 0.375rem 1rem; font-size: 0.875rem;">
+            ${felderEntries.map(([k, v]) => `<dt style="color: var(--muted-3);">${k}</dt><dd style="font-weight: 500; word-break: break-word;">${v}</dd>`).join("")}
+          </dl>
+        </section>` : "";
+
+      const verlaufHtml = d.verlauf?.length ? `
+        <section style="margin-top: 1.25rem;">
+          <h3 class="group-heading">Verlauf (${d.verlauf.length})</h3>
+          <ol style="display: grid; gap: 0.5rem;">
+            ${d.verlauf.map((v) => `
+              <li class="detail-box">
+                <div style="margin-bottom: 0.25rem; display: flex; gap: 0.5rem; font-size: 0.75rem; color: var(--muted-3);">
+                  <b style="color: var(--tinte);">${v.autor}</b>
+                  <span>${v.zeit}</span>
+                </div>
+                <p style="font-size: 0.875rem;">${v.text}</p>
+              </li>
+            `).join("")}
+          </ol>
+        </section>` : "";
+
+      content.innerHTML = `
+        <div style="margin-bottom: 0.375rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; padding-right: 2.5rem; font-size: 0.75rem;">
+          ${badges}
+        </div>
+        <div style="margin-bottom: 0.75rem; display: flex; flex-wrap: wrap; align-items: center; gap: 0.375rem; font-size: 0.75rem; color: var(--muted-3);">
+          ${meta}
+        </div>
+        <h2 style="font-size: 1.25rem; font-weight: 600; line-height: 1.35;">${d.subject}</h2>
+        ${d.frage ? `<p style="margin-top: 0.375rem; color: var(--muted-3); line-height: 1.5;">${d.frage}</p>` : ""}
+        ${schrittHtml}
+        ${optHtml}
+        ${anhangHtml}
+        ${ergebnisHtml}
+        <section style="margin-top: 1.25rem;">
+          <h3 class="group-heading">Beschreibung</h3>
+          <div class="detail-box" style="white-space: pre-line; font-size: 0.875rem;">${d.description}</div>
+        </section>
+        ${felderHtml}
+        ${verlaufHtml}
+      `;
+
+      footer.innerHTML = `
+        <button type="button" class="btn-primary" ${d.footerPrimary === "Schließen" ? 'onclick="closeDetail()"' : ""}>${d.footerPrimary}</button>
+        ${d.footerSecondary ? `<button type="button" class="btn-secondary">${d.footerSecondary}</button>` : ""}
+      `;
+
+      document.getElementById("detail-modal").classList.remove("hidden");
+      document.body.style.overflow = "hidden";
+    }
+
+    function closeDetail() {
+      document.getElementById("detail-modal").classList.add("hidden");
+      document.body.style.overflow = "";
+    }
+
+    window.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeDetail();
+    });
+
+    if (location.hash === "#board") switchView("board");
+  </script>
+</body>
+</html>
